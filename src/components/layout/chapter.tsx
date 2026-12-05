@@ -5,7 +5,7 @@ interface ChapterProps {
   id: string;
   bg?: keyof typeof BG_MAP;
   /** Colour world for this section. Default is the dark ink theme. */
-  theme?: 'ivory' | 'teal';
+  theme?: 'ivory' | 'teal' | 'original';
   className?: string;
   children: React.ReactNode;
   /** Accessible label for the section */

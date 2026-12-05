@@ -473,3 +473,15 @@
 /* Hide the visible scrollbar. Scrolling (wheel, touch, keyboard, Lenis) is unchanged. */
 html { scrollbar-width: none; -ms-overflow-style: none; }
 html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; height: 0; }
+
+/* Original dark tokens, used by the hero and MicrOps so they stay exactly as before */
+.theme-original {
+  --portfolio-bg-deep: oklch(0.08 0 0);
+  --portfolio-bg-primary: oklch(0.10 0 0);
+  --portfolio-fg-primary: oklch(0.95 0 0);
+  --portfolio-fg-secondary: oklch(0.65 0 0);
+  --portfolio-fg-tertiary: oklch(0.45 0 0);
+  --portfolio-accent: oklch(0.75 0.05 70);
+  --portfolio-accent-muted: oklch(0.55 0.03 70);
+  --portfolio-glow: oklch(0.75 0.05 70 / 8%);
+}

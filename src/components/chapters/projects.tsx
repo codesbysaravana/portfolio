@@ -965,7 +965,7 @@ function ProjectSpread({
     <>
       <article
         ref={sectionRef}
-        className={`relative flex flex-col justify-center px-6 md:px-12 lg:px-24 py-24 md:py-32 lg:py-40 ${project.slug === 'codepro' ? 'theme-ivory' : project.slug === 'nephele' ? 'theme-teal' : ''}`}
+        className={`relative flex flex-col justify-center px-6 md:px-12 lg:px-24 py-24 md:py-32 lg:py-40 ${project.slug === 'codepro' ? 'theme-ivory' : project.slug === 'nephele' ? 'theme-teal' : 'theme-original'}`}
         style={{ minHeight: '100vh', backgroundColor: 'var(--portfolio-bg-deep)' }}
       >
         {/* ── Row 1: Index + Category ── */}
@@ -1171,6 +1171,55 @@ function ProjectSpread({
    PREMIUM IVORY-GOLD DIVIDER
    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 
+/** Thick premium divider between project spreads — uses global --portfolio-accent (ivory-gold) */
+function ProjectDivider() {
+  return (
+    <div
+      className="relative flex items-center justify-center px-6 md:px-12 lg:px-24 py-4"
+      aria-hidden="true"
+    >
+      {/* Outer horizontal line — full width, gradient fade */}
+      <div
+        className="absolute inset-x-6 md:inset-x-12 lg:inset-x-24 h-px"
+        style={{
+          background:
+            'linear-gradient(90deg, transparent 0%, var(--portfolio-accent-muted) 20%, var(--portfolio-accent) 50%, var(--portfolio-accent-muted) 80%, transparent 100%)',
+        }}
+      />
+      {/* Second line for thickness — offset 2px below */}
+      <div
+        className="absolute inset-x-6 md:inset-x-12 lg:inset-x-24"
+        style={{
+          height: '1px',
+          marginTop: '3px',
+          background:
+            'linear-gradient(90deg, transparent 0%, var(--portfolio-accent-muted) 25%, var(--portfolio-accent) 50%, var(--portfolio-accent-muted) 75%, transparent 100%)',
+          opacity: 0.4,
+        }}
+      />
+      {/* Center diamond glyph */}
+      <span
+        className="relative z-10 flex items-center justify-center w-8 h-8"
+        style={{
+          backgroundColor: 'var(--portfolio-bg-deep)',
+        }}
+      >
+        <span
+          className="block w-2 h-2 rotate-45"
+          style={{
+            backgroundColor: 'var(--portfolio-accent)',
+            boxShadow: '0 0 12px var(--portfolio-glow)',
+          }}
+        />
+      </span>
+    </div>
+  );
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   CHAPTER EXPORT
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
 export function ChapterProjects() {
   return (
     <Chapter id="projects" bg="deep" label="Projects" flush>
@@ -1186,6 +1235,7 @@ export function ChapterProjects() {
       {PROJECTS.map((project, i) => (
         <div key={project.slug}>
           <ProjectSpread project={project} index={i} />
+          {i < PROJECTS.length - 1 && <ProjectDivider />}
         </div>
       ))}
     </Chapter>
