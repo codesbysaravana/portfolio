@@ -91,7 +91,7 @@ function ExperimentFolder({ item, index }: { item: ExperimentItem; index: number
 export function ChapterExperiments() {
   return (
     <Chapter id="experiments" bg="primary" label="Experiments">
-      <Container width="wide" className="flex min-h-[85vh] flex-col py-24 md:py-32">
+      <Container width="wide" className="flex min-h-screen flex-col py-24 md:py-32">
         <ChapterOverline number={9} />
         <div className="mb-12 md:mb-16 max-w-2xl">
           <Headline as="h2" size="headline" className="mb-6">
