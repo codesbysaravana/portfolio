@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import { Chapter } from '@/components/layout/chapter';
 import { Container } from '@/components/layout/container';
 import { Headline } from '@/components/content/headline';
@@ -96,7 +97,7 @@ function Card({ e }: { e: ExperienceEntry }) {
         <p className="font-mono uppercase" style={{ fontSize: '0.72rem', letterSpacing: '0.07em', color: 'var(--portfolio-accent)', margin: '0.6rem 0 1.1rem' }}>
           {e.role} · {e.place}
         </p>
-        <p style={{ fontSize: '0.98rem', lineHeight: 1.6, color: 'var(--portfolio-fg-secondary)', margin: 0 }}>{e.summary}</p>
+        <p style={{ fontSize: '1.05rem', lineHeight: 1.65, maxWidth: '52ch', color: 'var(--portfolio-fg-secondary)', margin: 0 }}>{e.summary}</p>
       </div>
       <div className="flex flex-wrap gap-2 mt-5">
         {e.tags.map((t) => (
@@ -114,6 +115,13 @@ function Card({ e }: { e: ExperienceEntry }) {
 }
 
 export function ChapterExperience() {
+  const [narrow, setNarrow] = useState(false);
+  useEffect(() => {
+    const on = () => setNarrow(window.innerWidth < 768);
+    on();
+    window.addEventListener('resize', on);
+    return () => window.removeEventListener('resize', on);
+  }, []);
   const items = EXPERIENCE.map((e) => ({ alt: `${e.org}, ${e.role}`, content: <Card e={e} /> }));
   return (
     <Chapter id="experience" bg="primary" label="Experience">
@@ -132,13 +140,13 @@ export function ChapterExperience() {
         <div style={{ height: 'clamp(460px, 58vh, 540px)' }}>
           <DepthCarousel
             items={items}
-            cardWidth={360}
-            cardHeight={420}
+            cardWidth={narrow ? 300 : 700}
+            cardHeight={narrow ? 460 : 400}
             radius={20}
             tint="#7d786b"
             visibleCards={3}
             depth={200}
-            spread={110}
+            spread={narrow ? 12 : 150}
             tilt={14}
             autoplay={false}
           />

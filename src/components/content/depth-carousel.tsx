@@ -239,7 +239,7 @@ const DepthCarousel = ({
     const ro = new ResizeObserver(entries => {
       const w = entries[0].contentRect.width;
       const cfg = cfgRef.current;
-      const needed = cfg.cardWidth + Math.abs(cfg.spread) * 2 + 120;
+      const needed = cfg.cardWidth + Math.abs(cfg.spread) * 2 + 40;
       scaleRef.current = clamp(w / needed, 0.4, 1);
       layout(posRef.current);
     });
