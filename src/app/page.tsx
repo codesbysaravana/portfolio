@@ -6,6 +6,7 @@ const ChapterValue = dynamic(() => import('@/components/chapters/value').then(mo
 const AiWorkflowStrip = dynamic(() => import('@/components/chapters/ai-workflow').then(mod => mod.AiWorkflowStrip));
 const ChapterEvolution = dynamic(() => import('@/components/chapters/evolution').then(mod => mod.ChapterEvolution));
 const ChapterTechStack = dynamic(() => import('@/components/chapters/techstack').then(mod => mod.ChapterTechStack));
+const ChapterExperience = dynamic(() => import('@/components/chapters/experience').then(mod => mod.ChapterExperience));
 const ChapterProjects = dynamic(() => import('@/components/chapters/projects').then(mod => mod.ChapterProjects));
 const ChapterOpenSource = dynamic(() => import('@/components/chapters/open-source').then(mod => mod.ChapterOpenSource));
 const ChapterWriting = dynamic(() => import('@/components/chapters/writing').then(mod => mod.ChapterWriting));
@@ -28,6 +29,7 @@ export default function Home() {
       <ChapterValue />
       <ChapterProjects />
       <AiWorkflowStrip />
+      <ChapterExperience />
       <ChapterEvolution />
       <ChapterTechStack />
       <ChapterOpenSource />

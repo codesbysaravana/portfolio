@@ -1041,15 +1041,6 @@ function ProjectSpread({
           <div className="lg:col-span-5 lg:col-start-8 flex items-end lg:justify-end gap-4">
             <div ref={actionsRef} className="will-change-[opacity,transform] opacity-0">
               <div className="flex flex-wrap gap-4 items-center">
-                {project.link && !project.video && !project.disableIframe && (
-                  <button
-                    type="button"
-                    onClick={handleActivate}
-                    className="inline-flex min-h-11 items-center font-mono text-xs uppercase underline underline-offset-4 text-[var(--portfolio-fg-secondary)] hover:text-[var(--portfolio-accent)]"
-                  >
-                    Details &amp; architecture
-                  </button>
-                )}
                 {project.link && (
                   <a
                     href={project.link}
