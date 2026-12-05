@@ -3,6 +3,7 @@
 import { Chapter } from '@/components/layout/chapter';
 import { Container } from '@/components/layout/container';
 import { Headline } from '@/components/content/headline';
+import DepthCarousel from '@/components/content/depth-carousel';
 import { AnimateOnScroll } from '@/components/motion/animate-on-scroll';
 
 /**
@@ -40,9 +41,80 @@ const EXPERIENCE: ExperienceEntry[] = [
       'Built backend APIs with authentication and database access, and worked on the React front end that used them.',
     tags: ['Node.js', 'Express', 'Prisma', 'JWT', 'React'],
   },
+  {
+    org: 'AWS Student Builder Group',
+    role: 'Leader (Cloud Captain)',
+    place: "St Joseph's Institute of Technology",
+    period: 'May 2026 – Present',
+    current: true,
+    summary:
+      'I lead a student community of 100+ members and run sessions on AWS and backend engineering.',
+    tags: ['AWS', 'Community', 'Talks'],
+  },
+  {
+    org: 'AI & Cloud Hackathon',
+    role: '1st place',
+    place: '60+ teams',
+    period: '2025',
+    summary: 'Won first place among more than 60 teams with a cloud-native AI project.',
+    tags: ['AWS', 'AI'],
+  },
 ];
 
+function Card({ e }: { e: ExperienceEntry }) {
+  return (
+    <div
+      className="flex h-full w-full flex-col justify-between p-7 md:p-9"
+      style={{ border: '1px solid var(--portfolio-border-hover)', borderRadius: 'inherit', background: 'var(--portfolio-bg-elevated)' }}
+    >
+      <div>
+        <div className="flex items-center justify-between gap-3 mb-5">
+          <span className="font-mono uppercase" style={{ fontSize: '0.6875rem', letterSpacing: '0.1em', color: 'var(--portfolio-fg-tertiary)' }}>
+            {e.period}
+          </span>
+          {e.current && (
+            <span
+              className="font-mono uppercase px-2.5 py-1 rounded-full"
+              style={{ fontSize: '0.625rem', letterSpacing: '0.1em', border: '1px solid var(--portfolio-accent)', color: 'var(--portfolio-accent)' }}
+            >
+              Current
+            </span>
+          )}
+        </div>
+        <h3
+          style={{
+            fontFamily: 'var(--font-newsreader), Georgia, serif',
+            fontSize: 'clamp(1.6rem, 2.6vw, 2.2rem)',
+            lineHeight: 1.1,
+            fontWeight: 400,
+            color: 'var(--portfolio-fg-primary)',
+            margin: 0,
+          }}
+        >
+          {e.org}
+        </h3>
+        <p className="font-mono uppercase" style={{ fontSize: '0.72rem', letterSpacing: '0.07em', color: 'var(--portfolio-accent)', margin: '0.6rem 0 1.1rem' }}>
+          {e.role} · {e.place}
+        </p>
+        <p style={{ fontSize: '0.98rem', lineHeight: 1.6, color: 'var(--portfolio-fg-secondary)', margin: 0 }}>{e.summary}</p>
+      </div>
+      <div className="flex flex-wrap gap-2 mt-5">
+        {e.tags.map((t) => (
+          <span
+            key={t}
+            className="font-mono px-3 py-1 rounded-full"
+            style={{ fontSize: '0.6875rem', letterSpacing: '0.04em', border: '1px solid var(--portfolio-border-hover)', color: 'var(--portfolio-fg-secondary)' }}
+          >
+            {t}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export function ChapterExperience() {
+  const items = EXPERIENCE.map((e) => ({ alt: `${e.org}, ${e.role}`, content: <Card e={e} /> }));
   return (
     <Chapter id="experience" bg="primary" label="Experience">
       <Container width="wide" className="py-28 md:py-40">
@@ -54,74 +126,26 @@ export function ChapterExperience() {
             Experience
           </span>
         </AnimateOnScroll>
-        <Headline as="h2" size="headline" className="mb-14 md:mb-20">
+        <Headline as="h2" size="headline" className="mb-10 md:mb-14">
           Where I have worked
         </Headline>
-
-        <ol className="relative max-w-[860px]" style={{ listStyle: 'none', padding: 0, margin: 0 }}>
-          <span
-            aria-hidden="true"
-            className="absolute left-[5px] top-2 bottom-2 w-px"
-            style={{ background: 'linear-gradient(to bottom, var(--portfolio-accent) 0%, var(--portfolio-border-hover) 100%)' }}
+        <div style={{ height: 'clamp(460px, 58vh, 540px)' }}>
+          <DepthCarousel
+            items={items}
+            cardWidth={360}
+            cardHeight={420}
+            radius={20}
+            tint="#7d786b"
+            visibleCards={3}
+            depth={200}
+            spread={110}
+            tilt={14}
+            autoplay={false}
           />
-          {EXPERIENCE.map((e) => (
-            <li key={e.org} className="relative pl-10 md:pl-14 pb-14 last:pb-0">
-              <span
-                aria-hidden="true"
-                className="absolute left-0 top-2 block w-[11px] h-[11px] rounded-full"
-                style={{
-                  backgroundColor: e.current ? 'var(--portfolio-accent)' : 'var(--portfolio-bg-primary)',
-                  border: '1.5px solid var(--portfolio-accent)',
-                  boxShadow: e.current ? '0 0 14px var(--portfolio-glow)' : 'none',
-                }}
-              />
-              <AnimateOnScroll preset="fadeUp">
-                <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 mb-2">
-                  <h3
-                    style={{
-                      fontFamily: 'var(--font-newsreader), Georgia, serif',
-                      fontSize: 'clamp(1.75rem, 3.2vw, 2.75rem)',
-                      lineHeight: 1.1,
-                      fontWeight: 400,
-                      color: 'var(--portfolio-fg-primary)',
-                      margin: 0,
-                    }}
-                  >
-                    {e.org}
-                  </h3>
-                  {e.current && (
-                    <span
-                      className="font-mono uppercase px-2.5 py-1 rounded-full"
-                      style={{ fontSize: '0.625rem', letterSpacing: '0.1em', border: '1px solid var(--portfolio-accent)', color: 'var(--portfolio-accent)' }}
-                    >
-                      Current
-                    </span>
-                  )}
-                </div>
-                <p
-                  className="font-mono uppercase mb-4"
-                  style={{ fontSize: '0.75rem', letterSpacing: '0.08em', color: 'var(--portfolio-fg-tertiary)', margin: '0 0 1rem' }}
-                >
-                  {e.role} · {e.place} · {e.period}
-                </p>
-                <p style={{ fontSize: '1.0625rem', lineHeight: 1.65, color: 'var(--portfolio-fg-secondary)', maxWidth: '62ch', margin: 0 }}>
-                  {e.summary}
-                </p>
-                <div className="flex flex-wrap gap-2 mt-5">
-                  {e.tags.map((t) => (
-                    <span
-                      key={t}
-                      className="font-mono px-3 py-1 rounded-full"
-                      style={{ fontSize: '0.6875rem', letterSpacing: '0.04em', border: '1px solid var(--portfolio-border-hover)', color: 'var(--portfolio-fg-secondary)' }}
-                    >
-                      {t}
-                    </span>
-                  ))}
-                </div>
-              </AnimateOnScroll>
-            </li>
-          ))}
-        </ol>
+        </div>
+        <p className="mt-6 text-center font-mono uppercase" style={{ fontSize: '0.6875rem', letterSpacing: '0.1em', color: 'var(--portfolio-fg-tertiary)' }}>
+          Drag, use the arrows, or press the left and right keys
+        </p>
       </Container>
     </Chapter>
   );
