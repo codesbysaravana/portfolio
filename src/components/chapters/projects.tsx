@@ -965,7 +965,7 @@ function ProjectSpread({
     <>
       <article
         ref={sectionRef}
-        className={`relative flex flex-col justify-center px-6 md:px-12 lg:px-24 py-24 md:py-32 lg:py-40 ${project.slug === 'codepro' ? 'theme-ivory' : project.slug === 'nephele' ? 'theme-teal' : 'theme-original'}`}
+        className={`relative flex flex-col justify-center px-6 md:px-12 lg:px-24 py-24 md:py-32 lg:py-40 ${project.slug === 'microps' ? 'theme-original' : ''}`}
         style={{ minHeight: '100vh', backgroundColor: 'var(--portfolio-bg-deep)' }}
       >
         {/* ── Row 1: Index + Category ── */}

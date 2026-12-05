@@ -186,7 +186,7 @@ function OpenSourceCard({ item, index }: { item: OpenSourceItem; index: number }
  */
 export function ChapterOpenSource() {
   return (
-    <Chapter id="open-source" theme="ivory" bg="primary" label="Open Source">
+    <Chapter id="open-source" bg="primary" label="Open Source">
       <Container width="wide" className="py-32 md:py-48">
         <ChapterOverline number={7} />
 

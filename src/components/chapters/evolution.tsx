@@ -318,7 +318,7 @@ export function ChapterEvolution() {
   const [activeIndex, setActiveIndex] = useState(0);
 
   return (
-    <Chapter id="evolution" theme="ivory" bg="elevated" label="The Evolution">
+    <Chapter id="evolution" bg="elevated" label="The Evolution">
       <Container width="wide" className="py-32 md:py-48">
         <ChapterOverline number={5} />
         <Headline as="h2" size="headline" className="mb-16 md:mb-24">

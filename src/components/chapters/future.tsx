@@ -14,7 +14,7 @@ import { TextReveal } from '@/components/motion/text-reveal';
  */
 export function ChapterFuture() {
   return (
-    <Chapter id="future" theme="ivory" bg="deep" label="Future">
+    <Chapter id="future" bg="deep" label="Future">
       <div
         className="relative flex min-h-screen flex-col items-center justify-center py-32"
         style={{

@@ -83,7 +83,7 @@ function ExperimentCard({ item, index }: { item: ExperimentItem; index: number }
  */
 export function ChapterExperiments() {
   return (
-    <Chapter id="experiments" theme="ivory" bg="primary" label="Experiments">
+    <Chapter id="experiments" bg="primary" label="Experiments">
       <Container width="wide" className="py-24 md:py-32">
         <ChapterOverline number={9} />
         <div className="mb-12 md:mb-16 max-w-2xl">
