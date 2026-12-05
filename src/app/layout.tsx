@@ -4,6 +4,7 @@ import { SmoothScrollProvider } from "@/lib/scroll/smooth-scroll-provider";
 import { GSAPProvider } from "@/lib/motion/gsap-provider";
 import { ProgressBar } from "@/components/layout/progress-bar";
 import { NavFloat } from "@/components/layout/nav-float";
+import { SITE_URL, SITE_NAME, SITE_TITLE, SITE_DESCRIPTION, SAME_AS } from "@/lib/site";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -39,14 +40,50 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "Saravana Priyan C — Backend AI Automation Engineer",
-  description: "A premium personal portfolio — crafted with intention.",
-  metadataBase: new URL("https://example.com"),
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  metadataBase: new URL(SITE_URL),
+  alternates: { canonical: "/" },
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
   openGraph: {
-    title: "Saravana Priyan C — Backend AI Automation Engineer",
-    description: "A premium personal portfolio — crafted with intention.",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    url: SITE_URL,
+    siteName: SITE_NAME,
+    locale: "en_IN",
     type: "website",
   },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+  },
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${SITE_URL}/#person`,
+      name: SITE_NAME,
+      alternateName: "Saravana Priyan",
+      url: SITE_URL,
+      jobTitle: "Backend & Automation Developer",
+      address: { "@type": "PostalAddress", addressLocality: "Chennai", addressCountry: "IN" },
+      sameAs: SAME_AS,
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": `${SITE_URL}/#service`,
+      name: `${SITE_NAME} — backend and automation services`,
+      url: SITE_URL,
+      description: SITE_DESCRIPTION,
+      provider: { "@id": `${SITE_URL}/#person` },
+      areaServed: [{ "@type": "City", name: "Chennai" }, { "@type": "Country", name: "India" }],
+      serviceType: ["WhatsApp automation", "Billing dashboards", "Backend development"],
+    },
+  ],
 };
 
 export default function RootLayout({
@@ -60,6 +97,10 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} ${newsreader.variable} ${inter.variable} ${playfair.variable} h-full antialiased`}
     >
       <body className="grain">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         {/* Skip link for accessibility */}
         <a href="#identity" className="skip-link">
           Skip to content

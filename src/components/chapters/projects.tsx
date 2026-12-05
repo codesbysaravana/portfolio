@@ -753,6 +753,7 @@ function ProjectLightbox({
                 </svg>
               </a>
             )}
+            {project.linkNote && <p className="basis-full max-w-md font-mono text-[11px] leading-relaxed text-[var(--portfolio-fg-secondary)]">{project.linkNote}</p>}
             {project.grafanaLink && (
               <a
                 href={project.grafanaLink}
@@ -1078,6 +1079,7 @@ function ProjectSpread({
                     <span className="absolute left-0 -bottom-1.5 h-px w-full bg-[var(--portfolio-accent)] origin-left transition-transform duration-300 group-hover:scale-x-110" />
                   </a>
                 )}
+                {project.linkNote && <p className="basis-full max-w-md font-mono text-[11px] leading-relaxed text-[var(--portfolio-fg-secondary)]">{project.linkNote}</p>}
                 {project.grafanaLink && (
                   <a
                     href={project.grafanaLink}

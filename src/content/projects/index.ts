@@ -28,6 +28,8 @@ export interface ProjectContent {
   image: string;
   /** Live demo URL */
   link?: string;
+  /** Short note shown near the project link */
+  linkNote?: string;
   /** Optional case study URL */
   caseStudyLink?: string;
   /** Looping preview video path (mp4). Falls back to image if not provided. */
@@ -62,7 +64,8 @@ export const PROJECTS: ProjectContent[] = [
       'GitHub Actions',
     ],
     image: '/projects/microps.png',
-    link: 'https://microps.in',
+    link: '/go/microps',
+    linkNote: 'Opens microps.in. If the main host is asleep, opens the always-on landing page and product tour (sign-in needs the main host).',
     disableIframe: true,
     github: 'https://github.com/codesbysaravana/microps',
   },
