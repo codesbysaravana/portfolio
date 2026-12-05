@@ -123,27 +123,27 @@
   /* ━━ Portfolio Design Tokens ━━ */
 
   /* Backgrounds */
-  --portfolio-bg-deep: oklch(0.08 0 0);
-  --portfolio-bg-primary: oklch(0.10 0 0);
+  --portfolio-bg-deep: #0B0B0C;
+  --portfolio-bg-primary: #0F0F10;
   --portfolio-bg-elevated: oklch(0.14 0 0);
   --portfolio-bg-surface: oklch(0.18 0 0);
 
   /* Foregrounds */
-  --portfolio-fg-primary: oklch(0.95 0 0);
-  --portfolio-fg-secondary: oklch(0.65 0 0);
-  --portfolio-fg-tertiary: oklch(0.45 0 0);
+  --portfolio-fg-primary: #F4EFE4;
+  --portfolio-fg-secondary: #BDB6A6;
+  --portfolio-fg-tertiary: #8F897B;
   --portfolio-fg-ghost: oklch(0.25 0 0);
 
   /* Accent — warm ivory-gold, used RARELY */
-  --portfolio-accent: oklch(0.75 0.05 70);
-  --portfolio-accent-muted: oklch(0.55 0.03 70);
+  --portfolio-accent: #C9A24B;
+  --portfolio-accent-muted: #8A6F32;
 
   /* Borders */
   --portfolio-border: oklch(1 0 0 / 6%);
   --portfolio-border-hover: oklch(1 0 0 / 12%);
 
   /* Effects */
-  --portfolio-glow: oklch(0.75 0.05 70 / 8%);
+  --portfolio-glow: rgba(201, 162, 75, 0.14);
 }
 
 
@@ -383,3 +383,93 @@
     display: none;
   }
 }
+
+/* ━━ HERO v2: huge cutout on the right, name on the left ━━ */
+.hero-portrait-right {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  bottom: 0;
+  height: 100%;
+  width: min(46vw, 820px);
+  pointer-events: none;
+}
+.hero-name-col {
+  position: absolute;
+  z-index: 3;
+  left: clamp(24px, 3.5vw, 48px);
+  top: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: 4vh;
+  pointer-events: none;
+}
+.hero-name-line {
+  display: block;
+  margin: 0;
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-size: clamp(64px, 11.5vw, 210px);
+  font-weight: 400;
+  line-height: 0.92;
+  white-space: nowrap;
+  color: #F4EFE4;
+}
+.hero-name-line-2 { color: #C9A24B; }
+@media (max-width: 767px) {
+  .hero-portrait-right { height: 62%; width: 100vw; opacity: .95; }
+  .hero-name-col { justify-content: flex-start; padding-top: 24vh; }
+  .hero-name-line { font-size: clamp(56px, 19vw, 120px); }
+}
+
+
+/* ━━ COLOUR WORLDS ━━
+   Dark ink is the default. Sections opt into ivory or teal with <Chapter theme="..."> */
+.theme-ivory {
+  --background: #F4EFE4;
+  --foreground: #15130F;
+  --card: #FBF8F1;
+  --card-foreground: #15130F;
+  --muted: #E9E1CD;
+  --muted-foreground: #5A5340;
+  --border: rgba(21, 19, 15, 0.14);
+  --portfolio-bg-deep: #F4EFE4;
+  --portfolio-bg-primary: #F4EFE4;
+  --portfolio-bg-elevated: #EDE6D3;
+  --portfolio-bg-surface: #E4DAC2;
+  --portfolio-fg-primary: #15130F;
+  --portfolio-fg-secondary: #4A4333;
+  --portfolio-fg-tertiary: #6B634F;
+  --portfolio-fg-ghost: #BDB293;
+  --portfolio-accent: #8A6A1F;
+  --portfolio-accent-muted: #B3944B;
+  --portfolio-border: rgba(21, 19, 15, 0.14);
+  --portfolio-border-hover: rgba(21, 19, 15, 0.28);
+  --portfolio-glow: rgba(201, 162, 75, 0.22);
+  color: var(--portfolio-fg-primary);
+}
+.theme-teal {
+  --background: #0F1E22;
+  --foreground: #E8F4F5;
+  --card: #14282D;
+  --portfolio-bg-deep: #0F1E22;
+  --portfolio-bg-primary: #0F1E22;
+  --portfolio-bg-elevated: #14282D;
+  --portfolio-bg-surface: #1B343A;
+  --portfolio-fg-primary: #E8F4F5;
+  --portfolio-fg-secondary: #A9C4C8;
+  --portfolio-fg-tertiary: #7FA0A5;
+  --portfolio-fg-ghost: #2C474D;
+  --portfolio-accent: #5FD0E3;
+  --portfolio-accent-muted: #2C8798;
+  --portfolio-border: rgba(95, 208, 227, 0.16);
+  --portfolio-border-hover: rgba(95, 208, 227, 0.34);
+  --portfolio-glow: rgba(47, 179, 200, 0.2);
+  color: var(--portfolio-fg-primary);
+}
+.theme-ivory ::selection { background: #8A6A1F; color: #F4EFE4; }
+
+/* Hide the visible scrollbar. Scrolling (wheel, touch, keyboard, Lenis) is unchanged. */
+html { scrollbar-width: none; -ms-overflow-style: none; }
+html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; height: 0; }

@@ -1,6 +1,5 @@
 import dynamic from 'next/dynamic';
 import { ChapterHero } from '@/components/chapters/hero';
-import { ChapterTransition } from '@/components/layout/chapter-transition';
 
 const ChapterIdentity = dynamic(() => import('@/components/chapters/identity').then(mod => mod.ChapterIdentity));
 const ChapterValue = dynamic(() => import('@/components/chapters/value').then(mod => mod.ChapterValue));
@@ -14,7 +13,6 @@ const ChapterExperiments = dynamic(() => import('@/components/chapters/experimen
 const ChapterPrinciples = dynamic(() => import('@/components/chapters/principles').then(mod => mod.ChapterPrinciples));
 const ChapterFuture = dynamic(() => import('@/components/chapters/future').then(mod => mod.ChapterFuture));
 const ChapterContact = dynamic(() => import('@/components/chapters/contact').then(mod => mod.ChapterContact));
-const ChapterTransitionLast = dynamic(() => import('@/components/layout/chapter-transition-last').then(mod => mod.ChapterTransitionLast));
 
 /**
  * Home Page
@@ -26,30 +24,18 @@ export default function Home() {
   return (
     <main>
       <ChapterHero />
-      <ChapterTransition />
       <ChapterIdentity />
       <ChapterValue />
-      <ChapterTransition />
       <ChapterProjects />
-      <ChapterTransition />
       <AiWorkflowStrip />
-      <ChapterTransition />
       <ChapterEvolution />
-      <ChapterTransition />
       <ChapterTechStack />
-      <ChapterTransition />
       <ChapterOpenSource />
-      <ChapterTransition />
       <ChapterWriting />
-      <ChapterTransition />
       <ChapterExperiments />
-      <ChapterTransition />
       <ChapterPrinciples />
-      <ChapterTransition />
       <ChapterFuture />
-      <ChapterTransition />
       <ChapterContact />
-      <ChapterTransitionLast />
     </main>
   );
 }

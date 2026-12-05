@@ -17,7 +17,7 @@ import Image from 'next/image';
  */
 export function ChapterIdentity() {
   return (
-    <Chapter id="identity" bg="primary" label="Identity">
+    <Chapter id="identity" theme="ivory" bg="primary" label="Identity">
       <Container width="wide" className="py-32 md:py-48">
         <ChapterOverline number={2} />
 

@@ -4,7 +4,6 @@ import { useRef, useEffect } from 'react';
 import Image from 'next/image';
 import { gsap } from 'gsap';
 import { Chapter } from '@/components/layout/chapter';
-import { ScrollIndicator } from '@/components/motion/scroll-indicator';
 import { useReducedMotion } from '@/hooks/use-reduced-motion';
 
 /**
@@ -133,7 +132,7 @@ export function ChapterHero() {
           position: 'relative',
           minHeight: '100dvh',
           overflow: 'hidden',
-          background: '#0D0D0F',
+          background: '#0B0B0C',
         }}
       >
         {/* ━━ Layer 0: Atmosphere ━━ */}
@@ -143,7 +142,7 @@ export function ChapterHero() {
             position: 'absolute',
             inset: 0,
             zIndex: 0,
-            background: 'radial-gradient(ellipse at 50% 40%, rgba(255,255,255,0.03) 0%, transparent 70%)',
+            background: 'radial-gradient(ellipse at 78% 55%, rgba(201,162,75,0.10) 0%, transparent 70%)',
           }}
         />
 
@@ -171,12 +170,12 @@ export function ChapterHero() {
         <nav
           ref={navRef}
           aria-label="Main navigation"
-          className="absolute top-28 left-6 right-6 z-10 flex flex-wrap gap-x-6 gap-y-3 md:top-24 md:left-auto md:right-12 2xl:top-12"
+          className="absolute top-28 left-6 right-6 z-10 flex flex-wrap gap-x-6 gap-y-3 md:left-12 md:right-auto md:top-24"
           style={{
             fontFamily: 'var(--font-inter), sans-serif',
             fontSize: '0.875rem',
             letterSpacing: '0.08em',
-            color: '#aaa',
+            color: '#bdb6a6',
           }}
         >
           {NAV_LINKS.map(({ label, href }) => (
@@ -184,109 +183,40 @@ export function ChapterHero() {
               key={label}
               href={href}
               style={{ transition: 'color 0.2s' }}
-              onMouseEnter={(e) => (e.currentTarget.style.color = '#fff')}
-              onMouseLeave={(e) => (e.currentTarget.style.color = '#aaa')}
+              onMouseEnter={(e) => (e.currentTarget.style.color = '#C9A24B')}
+              onMouseLeave={(e) => (e.currentTarget.style.color = '#bdb6a6')}
             >
               {label}
             </a>
           ))}
         </nav>
-        {/* ━━ Layer 1: "Saravana" — BEHIND portrait (z-1) ━━ */}
+        {/* ━━ Portrait — huge cutout pinned right, full height, clear of the name ━━ */}
         <div
-          ref={firstNameRef}
-          style={{
-            position: 'absolute',
-            zIndex: 1,
-            inset: 0,
-            display: 'flex',
-            flexDirection: 'column',
-            justifyContent: 'flex-end',
-            alignItems: 'center',
-            paddingBottom: '45.5vh', // Pushes text above center
-          }}
+          ref={portraitRef}
+          className="hero-portrait-right"
         >
+          <Image
+            src="/saravanahero.png"
+            alt="Saravana Priyan"
+            fill
+            priority
+            className="object-cover object-top"
+            sizes="(max-width: 640px) 100vw, 55vw"
+            quality={90}
+            style={{ filter: 'brightness(0.9) contrast(1.05)' }}
+          />
+        </div>
+
+        {/* ━━ Name — left column, never under the photo ━━ */}
+        <div className="hero-name-col">
           <h1
+            ref={firstNameRef}
             aria-label="Saravana Priyan C"
-            style={{
-              fontFamily: 'var(--font-newsreader), Georgia, serif',
-              fontSize: 'clamp(120px, 24vw, 450px)',
-              fontWeight: 400,
-              lineHeight: 0.8,
-              letterSpacing: 'normal',
-              color: '#FFFFFF',
-              margin: 0,
-              whiteSpace: 'nowrap',
-            }}
+            className="hero-name-line"
           >
             Saravana
           </h1>
-        </div>
-
-        {/* ━━ Layer 2: Portrait — MIDDLE (z-2) ━━ */}
-        <div
-          ref={portraitRef}
-          style={{
-            position: 'absolute',
-            zIndex: 2,
-            inset: 0,
-            display: 'flex',
-            justifyContent: 'center',
-            alignItems: 'center',
-            pointerEvents: 'none',
-          }}
-        >
-          <div
-            style={{
-              position: 'relative',
-              height: '100vh',
-              width: '40vw',
-              minWidth: '400px',
-              maxWidth: '800px',
-            }}
-          >
-            <Image
-              src="/saravanahero.png"
-              alt="Saravana Priyan"
-              fill
-              priority
-              className="object-cover object-top"
-              sizes="(max-width: 640px) 100vw, 40vw"
-              quality={90}
-              style={{
-                filter: 'brightness(0.82)',
-              }}
-            />
-          </div>
-        </div>
-
-        {/* ━━ Layer 3: "Priyan C" — IN FRONT of portrait (z-3) ━━ */}
-        <div
-          ref={lastNameRef}
-          style={{
-            position: 'absolute',
-            zIndex: 3,
-            inset: 0,
-            display: 'flex',
-            flexDirection: 'column',
-            justifyContent: 'flex-start',
-            alignItems: 'center',
-            paddingTop: '50vh', // Pushes text below center
-            pointerEvents: 'none',
-          }}
-        >
-          <span
-            aria-hidden="true"
-            style={{
-              fontFamily: 'var(--font-newsreader), Georgia, serif',
-              fontSize: 'clamp(120px, 24vw, 450px)',
-              fontWeight: 400,
-              lineHeight: 0.8,
-              letterSpacing: 'normal',
-              color: '#FFFFFF',
-              whiteSpace: 'nowrap',
-              display: 'block',
-            }}
-          >
+          <span ref={lastNameRef} aria-hidden="true" className="hero-name-line hero-name-line-2">
             Priyan C
           </span>
         </div>
@@ -300,20 +230,18 @@ export function ChapterHero() {
             right: 0,
             zIndex: 10,
             display: 'flex',
-            justifyContent: 'center',
+            justifyContent: 'flex-start',
             alignItems: 'center',
-            gap: '2rem',
+            gap: '1rem',
+            paddingLeft: 'clamp(24px, 3.5vw, 48px)',
+            flexWrap: 'wrap',
           }}
         >
-          <ScrollIndicator />
           <a
             ref={resumeRef}
             href="/resume.pdf"
             download
             style={{
-              position: 'absolute',
-              right: 48,
-              bottom: 0,
               display: 'inline-flex',
               alignItems: 'center',
               gap: '0.5rem',
@@ -322,8 +250,8 @@ export function ChapterHero() {
               fontSize: '0.6875rem',
               letterSpacing: '0.1em',
               textTransform: 'uppercase',
-              color: '#aaa',
-              border: '1px solid rgba(255,255,255,0.12)',
+              color: '#C9A24B',
+              border: '1px solid rgba(201,162,75,0.45)',
               borderRadius: '6px',
               textDecoration: 'none',
               transition: 'color 0.2s, border-color 0.2s',
@@ -331,12 +259,12 @@ export function ChapterHero() {
               WebkitBackdropFilter: 'blur(8px)',
             }}
             onMouseEnter={(e) => {
-              e.currentTarget.style.color = '#fff';
-              e.currentTarget.style.borderColor = 'rgba(255,255,255,0.3)';
+              e.currentTarget.style.color = '#F4EFE4';
+              e.currentTarget.style.borderColor = '#C9A24B';
             }}
             onMouseLeave={(e) => {
-              e.currentTarget.style.color = '#aaa';
-              e.currentTarget.style.borderColor = 'rgba(255,255,255,0.12)';
+              e.currentTarget.style.color = '#C9A24B';
+              e.currentTarget.style.borderColor = 'rgba(201,162,75,0.45)';
             }}
           >
             <svg
@@ -362,9 +290,6 @@ export function ChapterHero() {
             target="_blank"
             rel="noopener noreferrer"
             style={{
-              position: 'absolute',
-              left: 48,
-              bottom: 0,
               display: 'inline-flex',
               alignItems: 'center',
               gap: '0.5rem',
@@ -373,8 +298,8 @@ export function ChapterHero() {
               fontSize: '0.6875rem',
               letterSpacing: '0.1em',
               textTransform: 'uppercase',
-              color: '#aaa',
-              border: '1px solid rgba(255,255,255,0.12)',
+              color: '#C9A24B',
+              border: '1px solid rgba(201,162,75,0.45)',
               borderRadius: '6px',
               textDecoration: 'none',
               transition: 'color 0.2s, border-color 0.2s',
@@ -382,12 +307,12 @@ export function ChapterHero() {
               WebkitBackdropFilter: 'blur(8px)',
             }}
             onMouseEnter={(e) => {
-              e.currentTarget.style.color = '#fff';
-              e.currentTarget.style.borderColor = 'rgba(255,255,255,0.3)';
+              e.currentTarget.style.color = '#F4EFE4';
+              e.currentTarget.style.borderColor = '#C9A24B';
             }}
             onMouseLeave={(e) => {
-              e.currentTarget.style.color = '#aaa';
-              e.currentTarget.style.borderColor = 'rgba(255,255,255,0.12)';
+              e.currentTarget.style.color = '#C9A24B';
+              e.currentTarget.style.borderColor = 'rgba(201,162,75,0.45)';
             }}
           >
             <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
