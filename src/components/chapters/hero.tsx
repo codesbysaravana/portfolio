@@ -37,6 +37,7 @@ export function ChapterHero() {
   const portraitRef = useRef<HTMLDivElement>(null);
   const lastNameRef = useRef<HTMLDivElement>(null);
   const resumeRef = useRef<HTMLAnchorElement>(null);
+  const githubRef = useRef<HTMLAnchorElement>(null);
   const prefersReduced = useReducedMotion();
 
   useEffect(() => {
@@ -49,7 +50,7 @@ export function ChapterHero() {
       gsap.set(firstNameRef.current, { opacity: 0, x: -40 });
       gsap.set(portraitRef.current, { opacity: 0, scale: 1.05 });
       gsap.set(lastNameRef.current, { opacity: 0, x: 40 });
-      gsap.set(resumeRef.current, { opacity: 0, y: 10 });
+      gsap.set([resumeRef.current, githubRef.current], { opacity: 0, y: 10 });
 
       // ── ENTRANCE TIMELINE ──
       const tl = gsap.timeline({ delay: 0.2 });
@@ -80,7 +81,7 @@ export function ChapterHero() {
       }, 0.9);
 
       // 6. Resume button fades in
-      tl.to(resumeRef.current, {
+      tl.to([resumeRef.current, githubRef.current], {
         opacity: 1, y: 0, duration: 0.8, ease: 'power3.out',
       }, 1.1);
 
@@ -116,7 +117,7 @@ export function ChapterHero() {
       }
 
       // Subtitle + Nav fade
-      scrollTl.to([subtitleRef.current, navRef.current, resumeRef.current], {
+      scrollTl.to([subtitleRef.current, navRef.current, resumeRef.current, githubRef.current], {
         opacity: 0, ease: 'none',
       }, 0);
     }, sectionRef);
@@ -354,6 +355,45 @@ export function ChapterHero() {
               <line x1="12" y1="15" x2="12" y2="3" />
             </svg>
             Download Resume
+          </a>
+          <a
+            ref={githubRef}
+            href="https://github.com/codesbysaravana"
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{
+              position: 'absolute',
+              left: 48,
+              bottom: 0,
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '0.5rem',
+              padding: '0.625rem 1.25rem',
+              fontFamily: 'var(--font-geist-mono), monospace',
+              fontSize: '0.6875rem',
+              letterSpacing: '0.1em',
+              textTransform: 'uppercase',
+              color: '#aaa',
+              border: '1px solid rgba(255,255,255,0.12)',
+              borderRadius: '6px',
+              textDecoration: 'none',
+              transition: 'color 0.2s, border-color 0.2s',
+              backdropFilter: 'blur(8px)',
+              WebkitBackdropFilter: 'blur(8px)',
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.color = '#fff';
+              e.currentTarget.style.borderColor = 'rgba(255,255,255,0.3)';
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.color = '#aaa';
+              e.currentTarget.style.borderColor = 'rgba(255,255,255,0.12)';
+            }}
+          >
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z" />
+            </svg>
+            GitHub
           </a>
         </div>
       </div>

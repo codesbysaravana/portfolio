@@ -17,22 +17,22 @@ const PRINCIPLES = [
   {
     title: 'Build Before You Feel Ready',
     description:
-      'Most opportunities are won by execution, not confidence. I learn by building, breaking, shipping, and improving in public.',
+      'I learn by building, breaking, shipping, and improving in public.',
   },
   {
     title: 'Systems Over Shortcuts',
     description:
-      'I focus on creating scalable systems rather than temporary fixes. Whether it is cloud infrastructure, backend architecture, or workflows, good systems compound.',
+      'I build scalable systems rather than temporary fixes. Good systems compound.',
   },
   {
     title: 'Learn Through Creation',
     description:
-      'Courses teach concepts. Projects teach reality. Every skill I have today was earned through building real products and solving real problems.',
+      'Courses teach concepts. Projects teach reality.',
   },
   {
     title: 'Understand before automating',
     description:
-      'AI accelerates execution, but understanding creates expertise. I believe in learning the fundamentals, understanding the architecture.',
+      'AI accelerates execution, but understanding creates expertise.',
   },
 ];
 
@@ -40,7 +40,7 @@ export function ChapterPrinciples() {
   return (
     <Chapter id="principles" bg="primary" label="Principles">
       <Container width="wide" className="py-32 md:py-48">
-        <ChapterOverline number={9} />
+        <ChapterOverline number={10} />
         <Headline as="h2" size="headline" className="mb-16 md:mb-24">
           Principles
         </Headline>

@@ -1223,7 +1223,7 @@ export function ChapterProjects() {
     <Chapter id="projects" bg="deep" label="Projects" flush>
       {/* Section introduction — within standard padding */}
       <div className="px-6 md:px-12 lg:px-24 pt-32 md:pt-48">
-        <ChapterOverline number={6} />
+        <ChapterOverline number={4} />
         <Headline as="h2" size="headline" className="mb-0">
           Selected Work
         </Headline>

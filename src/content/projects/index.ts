@@ -62,7 +62,8 @@ export const PROJECTS: ProjectContent[] = [
       'GitHub Actions',
     ],
     image: '/projects/microps.png',
-    link: 'https://microps-development.vercel.app/',
+    link: 'https://microps.in',
+    disableIframe: true,
     github: 'https://github.com/codesbysaravana/microps',
   },
   {
