@@ -139,6 +139,7 @@ export function ChapterExperience() {
         </Headline>
         <div style={{ height: 'clamp(460px, 58vh, 540px)' }}>
           <DepthCarousel
+            key={narrow ? "n" : "w"}
             items={items}
             cardWidth={narrow ? 300 : 700}
             cardHeight={narrow ? 460 : 400}
