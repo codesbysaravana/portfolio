@@ -91,7 +91,7 @@ function ExperimentFolder({ item, index }: { item: ExperimentItem; index: number
 export function ChapterExperiments() {
   return (
     <Chapter id="experiments" bg="primary" label="Experiments">
-      <Container width="wide" className="py-24 md:py-32">
+      <Container width="wide" className="flex min-h-[85vh] flex-col py-24 md:py-32">
         <ChapterOverline number={9} />
         <div className="mb-12 md:mb-16 max-w-2xl">
           <Headline as="h2" size="headline" className="mb-6">
@@ -101,10 +101,12 @@ export function ChapterExperiments() {
             Small tests I ran and measured before trusting a claim.
           </p>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 justify-items-center items-start">
-          {EXPERIMENTS.map((item, i) => (
-            <ExperimentFolder key={item.title} item={item} index={i} />
-          ))}
+        <div className="flex flex-1 items-center">
+          <div className="grid w-full grid-cols-1 md:grid-cols-3 gap-12 justify-items-center items-start">
+            {EXPERIMENTS.map((item, i) => (
+              <ExperimentFolder key={item.title} item={item} index={i} />
+            ))}
+          </div>
         </div>
       </Container>
     </Chapter>
