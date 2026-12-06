@@ -198,25 +198,6 @@ function ProjectImage({
         {/* Browser chrome */}
         <BrowserChrome title={project.title} />
 
-        {/* Direct Open Grafana badge button on card screenshot */}
-        {project.grafanaLink && (
-          <a
-            href={project.grafanaLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={(e) => e.stopPropagation()}
-            className="absolute top-12 right-4 z-20 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full font-mono text-[10px] uppercase tracking-wider bg-black/85 text-[var(--portfolio-fg-primary)] border border-white/20 hover:border-[var(--portfolio-accent)] hover:text-[var(--portfolio-accent)] transition-all shadow-xl backdrop-blur-md"
-            title="Open live metrics in Grafana in new tab"
-          >
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            <span>Live metrics</span>
-            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-              <path d="M7 17L17 7" />
-              <path d="M7 7h10v10" />
-            </svg>
-          </a>
-        )}
-
         {/* Preview — video with image fallback */}
         <div className="relative aspect-[16/9] overflow-hidden">
           {project.video ? (
