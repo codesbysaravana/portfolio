@@ -3,7 +3,7 @@ export const SITE_URL = 'https://saravanapriyanc.vercel.app';
 export const SITE_NAME = 'Saravana Priyan C';
 export const SITE_TITLE = 'Saravana Priyan C — Backend AI Engineer, Chennai';
 export const SITE_DESCRIPTION =
-  'Chennai backend AI engineer. WhatsApp automation, billing dashboards and backend systems for small businesses. Open to freelance projects.';
+  'Chennai backend AI engineer. WhatsApp AI assistants, billing dashboards and backend systems for small businesses. Open to freelance projects.';
 export const SAME_AS = [
   'https://github.com/codesbysaravana',
   'https://www.linkedin.com/in/saravanapriyanc/',

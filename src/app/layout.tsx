@@ -76,12 +76,12 @@ const jsonLd = {
     {
       "@type": "ProfessionalService",
       "@id": `${SITE_URL}/#service`,
-      name: `${SITE_NAME} — backend and automation services`,
+      name: `${SITE_NAME} — backend and AI services`,
       url: SITE_URL,
       description: SITE_DESCRIPTION,
       provider: { "@id": `${SITE_URL}/#person` },
       areaServed: [{ "@type": "City", name: "Chennai" }, { "@type": "Country", name: "India" }],
-      serviceType: ["WhatsApp automation", "Billing dashboards", "Backend development"],
+      serviceType: ["WhatsApp AI assistants", "Billing dashboards", "Backend development"],
     },
   ],
 };

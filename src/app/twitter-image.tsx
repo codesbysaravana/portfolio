@@ -31,7 +31,7 @@ export default function OpenGraphImage() {
             Backend AI engineer
           </div>
           <div style={{ display: 'flex', fontSize: 32, color: '#d4d4d4', marginTop: 28 }}>
-            WhatsApp automation, billing dashboards and backend systems for small businesses.
+            WhatsApp AI assistants, billing dashboards and backend systems for small businesses.
           </div>
         </div>
         <div style={{ display: 'flex', fontSize: 28, color: '#a3a3a3' }}>
