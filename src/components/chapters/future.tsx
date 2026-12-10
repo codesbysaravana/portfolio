@@ -29,7 +29,7 @@ export function ChapterFuture() {
         }}
       >
         <Container width="narrow" className="text-center">
-          <ChapterOverline number={11} />
+          <ChapterOverline number={10} />
 
           <TextReveal
             as="h2"

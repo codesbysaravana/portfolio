@@ -164,14 +164,14 @@ export function ChapterHero() {
             lineHeight: 1,
           }}
         >
-          Backend AI Automation Engineer
+          Backend AI Engineer
         </div>
 
         {/* ━━ Nav — top right ━━ */}
         <nav
           ref={navRef}
           aria-label="Main navigation"
-          className="absolute top-28 left-6 right-6 z-10 flex flex-wrap gap-x-6 gap-y-3 md:top-24 md:left-auto md:right-12 2xl:top-12"
+          className="absolute top-28 left-6 right-6 z-10 flex flex-wrap gap-x-6 gap-y-3 md:top-24 md:left-auto md:right-12 xl:top-12"
           style={{
             fontFamily: 'var(--font-inter), sans-serif',
             fontSize: '0.875rem',

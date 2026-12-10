@@ -69,7 +69,7 @@ const jsonLd = {
       name: SITE_NAME,
       alternateName: "Saravana Priyan",
       url: SITE_URL,
-      jobTitle: "Backend & Automation Developer",
+      jobTitle: "Backend AI Engineer",
       address: { "@type": "PostalAddress", addressLocality: "Chennai", addressCountry: "IN" },
       sameAs: SAME_AS,
     },
