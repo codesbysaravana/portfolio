@@ -34,6 +34,10 @@ export interface ProjectContent {
   caseStudyLink?: string;
   /** Looping preview video path (mp4). Falls back to image if not provided. */
   video?: string;
+  /** Embed URL (YouTube /embed/…) shown in the Explore pop-up instead of the static preview. */
+  videoEmbed?: string;
+  /** Public watch URL for the video, rendered as a "Watch demo" button. */
+  videoLink?: string;
   /** GitHub repository URL */
   github?: string;
   /** Dedicated Grafana dashboard link */
@@ -87,25 +91,28 @@ export const PROJECTS: ProjectContent[] = [
   {
     slug: 'nephele',
     title: 'Nephele',
-    category: 'Voice AI Assistant',
+    category: 'Voice AI Companion',
     year: '2026',
-    tagline: 'Real-time voice assistant you can interrupt mid-answer.',
+    tagline: 'A voice companion for placement prep that you can interrupt mid-answer.',
     description:
-      'A real-time voice assistant used weekly by 30+ students. Streaming speech-to-text, GPT-4o-mini replies and streaming text-to-speech over WebSockets, with barge-in so you can interrupt it mid-answer. Fixed a TTS cancellation race where cancel checks never ran while the audio stream awaited the network (asyncio).',
+      'A real-time voice companion for campus placement prep, used weekly by 30+ students on the Cloud PeP programme and co-led with Joshua. Speech-to-text (AssemblyAI), GPT-4o-mini and text-to-speech (Deepgram Aura) all stream over one WebSocket, so the reply starts talking before the full answer exists. I fixed a TTS cancellation race where cancel checks never ran while the audio stream awaited the network (asyncio).',
     techStack: [
       'Python',
       'FastAPI',
       'WebSockets',
       'AssemblyAI (STT)',
       'GPT-4o-mini',
-      'Deepgram (TTS)',
-      'React',
+      'Deepgram Aura (TTS)',
+      'React 19',
+      'Vite',
+      'AWS Lightsail',
       'Vercel',
-      'Railway',
     ],
     image: '/projects/nephele-app.png',
     link: 'https://nephele-production.vercel.app/',
     disableIframe: true,
     github: 'https://github.com/codesbysaravana/nephele_production',
+    videoEmbed: 'https://www.youtube.com/embed/rm_tdCiRECc',
+    videoLink: 'https://www.youtube.com/watch?v=rm_tdCiRECc',
   },
 ];

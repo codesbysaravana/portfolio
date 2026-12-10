@@ -637,11 +637,11 @@ function ProjectLightbox({
           >
             <BrowserChrome title={project.title} />
 
-            {project.video ? (
+            {project.videoEmbed || project.video ? (
               /* YouTube / video embed — takes priority when set */
               <div className="relative w-full overflow-hidden" style={{ height: 'clamp(400px, 70vh, 800px)' }}>
                 <iframe
-                  src={project.video}
+                  src={project.videoEmbed ?? project.video}
                   title={`${project.title} video preview`}
                   frameBorder="0"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -761,6 +761,23 @@ function ProjectLightbox({
                   <path d="M7 17L17 7" />
                   <path d="M7 7h10v10" />
                 </svg>
+              </a>
+            )}
+            {isLiveUrl(project.videoLink) && (
+              <a
+                href={project.videoLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center gap-2 px-6 py-3 rounded-lg font-mono uppercase tracking-wider text-xs transition-all duration-300"
+                style={{
+                  border: '1px solid var(--portfolio-border)',
+                  color: 'var(--portfolio-fg-secondary)',
+                }}
+              >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M8 5.14v13.72a1 1 0 001.54.84l10.29-6.86a1 1 0 000-1.68L9.54 4.3A1 1 0 008 5.14z" />
+                </svg>
+                <span>Watch demo</span>
               </a>
             )}
             {isLiveUrl(project.github) && (
@@ -1079,6 +1096,35 @@ function ProjectSpread({
                       <path d="M7 17L17 7" />
                       <path d="M7 7h10v10" />
                     </svg>
+                  </a>
+                )}
+                {project.videoLink && (
+                  <a
+                    href={project.videoLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group relative inline-flex items-center gap-2 uppercase font-mono transition-colors hover:text-[var(--portfolio-accent)]"
+                    style={{
+                      ...styles.cta,
+                      color: 'var(--portfolio-fg-secondary)',
+                    }}
+                  >
+                    <span>Watch demo</span>
+                    <svg
+                      width="12"
+                      height="12"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    >
+                      <path d="M7 17L17 7" />
+                      <path d="M7 7h10v10" />
+                    </svg>
+                    <span className="absolute left-0 -bottom-1.5 h-px w-full bg-[var(--portfolio-border-hover)] origin-left transition-transform duration-300 group-hover:scale-x-110" />
                   </a>
                 )}
                 {project.github && (
