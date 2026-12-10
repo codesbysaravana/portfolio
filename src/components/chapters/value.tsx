@@ -39,12 +39,6 @@ const VALUE_CHAPTERS: ValueChapter[] = [
       "An API is only as valuable as a frontend team's ability to consume it. I design predictable, intuitive data contracts, treating the rest of the engineering team as my primary customers.",
   },
   {
-    statement: ['I subtract complexity', 'to multiply velocity.'],
-    keywords: 'SIMPLICITY VELOCITY PRAGMATISM',
-    supporting:
-      'Every line of code is a liability. I actively remove unnecessary abstraction and simplify architectures so the product can pivot, scale, and evolve without engineering friction.',
-  },
-  {
     statement: ['I own the user experience,', 'not just the endpoint.'],
     keywords: 'PRODUCT PERFORMANCE RETENTION',
     supporting:
