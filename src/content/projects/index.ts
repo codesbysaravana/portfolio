@@ -50,6 +50,29 @@ export interface ProjectContent {
 
 export const PROJECTS: ProjectContent[] = [
   {
+    slug: 'harness',
+    title: 'theharness',
+    category: 'Coding Agent Harness',
+    year: '2026',
+    tagline: 'A coding-agent harness in Java: one model loop, real tools, and a container per run.',
+    description:
+      'I built the loop underneath coding agents: a prompt goes in, the model asks for a tool, the tool runs in a sandboxed container, and the result goes back until the model answers. Every step is written down as it happens, so a run can be read back call by call. It now runs on Kubernetes across replicas, with Postgres, Redis and S3 behind it.',
+    techStack: [
+      'Java 21',
+      'Netty',
+      'OpenAI Responses API',
+      'Docker',
+      'Kubernetes',
+      'PostgreSQL',
+      'Redis',
+      'S3',
+    ],
+    image: '/projects/theharness.png',
+    link: 'https://theharness-rust.vercel.app/',
+    disableIframe: true,
+    github: 'https://github.com/codesbysaravana/theharness',
+  },
+  {
     slug: 'microps',
     title: 'MicrOps',
     category: 'DevOps & Cloud Platform',
@@ -87,32 +110,5 @@ export const PROJECTS: ProjectContent[] = [
     link: 'https://codepro-green.vercel.app/',
     grafanaLink: 'https://grafana.stjosephsplacements.in/public-dashboards/b65e72b16769417c803e9001efa06da8',
     github: 'https://github.com/codesbysaravana/codepro',
-  },
-  {
-    slug: 'nephele',
-    title: 'Nephele',
-    category: 'Voice AI Companion',
-    year: '2026',
-    tagline: 'A voice companion for placement prep that you can interrupt mid-answer.',
-    description:
-      'A real-time voice companion for campus placement prep, used weekly by 30+ students on the Cloud PeP programme and co-led with Joshua. Speech-to-text (AssemblyAI), GPT-4o-mini and text-to-speech (Deepgram Aura) all stream over one WebSocket, so the reply starts talking before the full answer exists. I fixed a TTS cancellation race where cancel checks never ran while the audio stream awaited the network (asyncio).',
-    techStack: [
-      'Python',
-      'FastAPI',
-      'WebSockets',
-      'AssemblyAI (STT)',
-      'GPT-4o-mini',
-      'Deepgram Aura (TTS)',
-      'React 19',
-      'Vite',
-      'AWS Lightsail',
-      'Vercel',
-    ],
-    image: '/projects/nephele-app.png',
-    link: 'https://nephele-production.vercel.app/',
-    disableIframe: true,
-    github: 'https://github.com/codesbysaravana/nephele_production',
-    videoEmbed: 'https://www.youtube.com/embed/rm_tdCiRECc',
-    videoLink: 'https://www.youtube.com/watch?v=rm_tdCiRECc',
   },
 ];

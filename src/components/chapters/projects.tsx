@@ -306,7 +306,7 @@ function TechPill({ label }: { label: string }) {
 
 const ARCHITECTURE_FLOWS: Record<string, string[]> = {
   codepro: ['Monaco Client', 'Express API', 'BullMQ & Redis', 'Worker Service', 'Judge0 Sandbox'],
-  nephele: ['User', 'Interface Layer', 'Interaction Engine', 'AI Services', 'Response Layer'],
+  harness: ['Prompt', 'Model Loop', 'Tool Call', 'Sandbox Container', 'Trace'],
   microps: ['User', 'React SPA', 'Express API', 'BullMQ Workers', 'GitHub Actions', 'ECS Fargate'],
 };
 

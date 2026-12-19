@@ -53,7 +53,7 @@ const TECH_STACK: Tech[] = [
   { id: 'jenkins', name: 'Jenkins', type: 'small', icon: FaJenkins, color: '#D24939', tag: 'CI/CD Automation', desc: 'Automation server for continuous integration.', span: 'col-span-2 md:col-span-1 row-span-1' },
   { id: 'linux', name: 'Linux', type: 'small', icon: FaLinux, color: '#FCC624', tag: 'Operating Systems', desc: 'System administration and server management.', usedIn: 'EC2 deployments, experiments', span: 'col-span-2 md:col-span-1 row-span-1' },
   { id: 'js', name: 'JavaScript', type: 'small', icon: SiJavascript, color: '#F7DF1E', tag: 'Full Stack', desc: 'Frontend interactions and full-stack utilities.', usedIn: 'MicrOps, CodePro', span: 'col-span-2 md:col-span-1 row-span-1' },
-  { id: 'python', name: 'Python', type: 'small', icon: FaPython, color: '#3776AB', tag: 'Automation & AI', desc: 'Scripting, automation, and AI integrations.', usedIn: 'Nephele', span: 'col-span-4 md:col-span-2 row-span-1' },
+  { id: 'python', name: 'Python', type: 'small', icon: FaPython, color: '#3776AB', tag: 'Automation & AI', desc: 'Scripting, automation, and AI integrations.', span: 'col-span-4 md:col-span-2 row-span-1' },
 ];
 
 function BentoCard({ tech, index }: { tech: Tech, index: number }) {
