@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Newsreader, Inter, Playfair_Display } from "next/font/google";
-import { SmoothScrollProvider } from "@/lib/scroll/smooth-scroll-provider";
 import { GSAPProvider } from "@/lib/motion/gsap-provider";
 import { ProgressBar } from "@/components/layout/progress-bar";
 import { NavFloat } from "@/components/layout/nav-float";
@@ -107,11 +106,9 @@ export default function RootLayout({
         </a>
 
         <GSAPProvider>
-          <SmoothScrollProvider>
             <ProgressBar />
             <NavFloat />
             {children}
-          </SmoothScrollProvider>
         </GSAPProvider>
       </body>
     </html>

@@ -111,57 +111,7 @@ function ProjectImage({
   onActivate: () => void;
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const imageRef = useRef<HTMLDivElement>(null);
-  const glowRef = useRef<HTMLDivElement>(null);
   const overlayRef = useRef<HTMLDivElement>(null);
-  const prefersReduced = useReducedMotion();
-
-  /* ── Mouse tilt effect ── */
-  const handleMouseMove = useCallback(
-    (e: React.MouseEvent<HTMLDivElement>) => {
-      if (prefersReduced || !containerRef.current || !imageRef.current) return;
-
-      const rect = containerRef.current.getBoundingClientRect();
-      const x = (e.clientX - rect.left) / rect.width;
-      const y = (e.clientY - rect.top) / rect.height;
-
-      const tiltX = (y - 0.5) * -8; // max ±4 degrees for heavier feel
-      const tiltY = (x - 0.5) * 8;
-
-      gsap.to(imageRef.current, {
-        rotateX: tiltX,
-        rotateY: tiltY,
-        scale: 1.03,
-        duration: 0.8,
-        ease: 'expo.out',
-      });
-
-      /* Move glow to cursor position */
-      if (glowRef.current) {
-        gsap.to(glowRef.current, {
-          x: e.clientX - rect.left - 150,
-          y: e.clientY - rect.top - 150,
-          opacity: 1,
-          duration: 0.3,
-        });
-      }
-    },
-    [prefersReduced]
-  );
-
-  const handleMouseLeave = useCallback(() => {
-    if (prefersReduced || !imageRef.current) return;
-    gsap.to(imageRef.current, {
-      rotateX: 0,
-      rotateY: 0,
-      scale: 1,
-      duration: 1.2,
-      ease: 'expo.out',
-    });
-    if (glowRef.current) {
-      gsap.to(glowRef.current, { opacity: 0, duration: 0.4 });
-    }
-  }, [prefersReduced]);
 
   const handleKeyDown = useCallback(
     (e: React.KeyboardEvent) => {
@@ -177,9 +127,6 @@ function ProjectImage({
     <div
       ref={containerRef}
       className="relative group cursor-pointer"
-      style={{ perspective: '1200px' }}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
       onClick={onActivate}
       onKeyDown={handleKeyDown}
       tabIndex={0}
@@ -187,12 +134,8 @@ function ProjectImage({
       aria-label={`Explore ${project.title} — click to view full preview`}
     >
       <div
-        ref={imageRef}
-        className="relative overflow-hidden rounded-lg will-change-transform"
-        style={{
-          transformStyle: 'preserve-3d',
-          boxShadow: '0 25px 60px -15px rgba(0,0,0,0.5), 0 0 0 1px var(--portfolio-border)',
-        }}
+        className="relative overflow-hidden rounded-lg"
+        style={{ boxShadow: '0 25px 60px -15px rgba(0,0,0,0.5), 0 0 0 1px var(--portfolio-border)' }}
       >
         {/* Browser chrome */}
         <BrowserChrome title={project.title} />
@@ -209,28 +152,28 @@ function ProjectImage({
               playsInline
               preload="metadata"
               aria-label={`${project.title} product preview`}
-              className="w-full h-full object-cover object-top will-change-transform transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+              className="w-full h-full object-cover object-top"
             />
           ) : (
             <Image
               src={project.image}
               alt={`${project.title} application dashboard`}
               fill
-              sizes="(max-width: 768px) 100vw, 80vw"
-              className="object-cover object-top will-change-transform transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+              sizes="(max-width: 768px) 100vw, 60vw"
+              className="object-cover object-top"
             />
           )}
 
           {/* Hover overlay — "Explore" label */}
           <div
             ref={overlayRef}
-            className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+            className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300"
             style={{
               background: 'linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.1) 50%, transparent 100%)',
             }}
           >
             <span
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-mono uppercase tracking-widest text-xs backdrop-blur-sm transition-transform duration-300 group-hover:translate-y-0 translate-y-4"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-mono uppercase tracking-widest text-xs backdrop-blur-sm"
               style={{
                 backgroundColor: 'rgba(255,255,255,0.1)',
                 color: 'var(--portfolio-fg-primary)',
@@ -238,41 +181,19 @@ function ProjectImage({
               }}
             >
               <span>Explore</span>
-              <svg
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M7 17L17 7" />
                 <path d="M7 7h10v10" />
               </svg>
             </span>
           </div>
         </div>
-
-        {/* Cursor glow */}
-        <div
-          ref={glowRef}
-          className="absolute pointer-events-none w-[300px] h-[300px] rounded-full opacity-0"
-          style={{
-            background: 'radial-gradient(circle, var(--portfolio-glow) 0%, transparent 70%)',
-            filter: 'blur(40px)',
-            zIndex: 10,
-          }}
-        />
       </div>
 
       {/* Focus ring for keyboard nav */}
       <div
         className="absolute -inset-2 rounded-xl pointer-events-none opacity-0 transition-opacity focus-within:opacity-100"
-        style={{
-          boxShadow: '0 0 0 2px var(--portfolio-accent)',
-        }}
+        style={{ boxShadow: '0 0 0 2px var(--portfolio-accent)' }}
       />
     </div>
   );
@@ -949,7 +870,7 @@ function ProjectSpread({
         <div className="grid gap-8 lg:grid-cols-12 lg:items-start lg:gap-14">
           {/* Head — index, title, one line */}
           <div className="lg:col-span-5 lg:row-start-1">
-            <div ref={metaRef} className="will-change-[opacity,transform] opacity-0">
+            <div ref={metaRef}>
               <span
                 className="block mb-4 font-mono uppercase"
                 style={{ ...styles.meta, color: 'var(--portfolio-fg-tertiary)' }}
@@ -957,12 +878,12 @@ function ProjectSpread({
                 {String(index + 1).padStart(2, '0')} — {project.category} — {project.year}
               </span>
             </div>
-            <div ref={titleRef} className="will-change-[opacity,transform] opacity-0">
+            <div ref={titleRef}>
               <h3 style={styles.title} className="mb-4">
                 {project.title}
               </h3>
             </div>
-            <div ref={contentRef} className="will-change-[opacity,transform] opacity-0">
+            <div ref={contentRef}>
               <p style={{ ...styles.tagline, color: 'var(--portfolio-fg-primary)', margin: 0 }}>
                 {project.tagline}
               </p>
@@ -971,7 +892,7 @@ function ProjectSpread({
 
           {/* Preview — opens the full case */}
           <div ref={imageContainerRef} className="lg:col-span-7 lg:row-span-2 lg:row-start-1">
-            <div ref={imageRevealRef} className="will-change-[opacity,transform] opacity-0">
+            <div ref={imageRevealRef}>
               <ProjectImage project={project} onActivate={handleActivate} />
             </div>
             <p
@@ -986,7 +907,7 @@ function ProjectSpread({
           <div className="lg:col-span-5 lg:row-start-2">
             <Metrics project={project} />
 
-            <div ref={techRef} className="will-change-[opacity,transform] opacity-0">
+            <div ref={techRef}>
               <div className="flex flex-wrap gap-2 mb-8">
                 {project.techStack.map((tech) => (
                   <TechPill key={tech} label={tech} />
@@ -994,7 +915,7 @@ function ProjectSpread({
               </div>
             </div>
 
-            <div ref={actionsRef} className="will-change-[opacity,transform] opacity-0">
+            <div ref={actionsRef}>
               <div className="flex flex-wrap gap-x-6 gap-y-4 items-center">
                 {project.link && (
                   <a

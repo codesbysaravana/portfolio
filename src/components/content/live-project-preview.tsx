@@ -39,7 +39,7 @@ export function LiveProjectPreview({ project }: { project: ProjectContent }) {
           </button>
         )}
       </div>
-      <div ref={viewportRef} className="relative h-[480px] w-full sm:h-[560px] lg:h-[620px]" data-lenis-prevent={interactive ? '' : undefined}>
+      <div ref={viewportRef} className="relative h-[480px] w-full sm:h-[560px] lg:h-[620px]">
         {failed ? (
           <Image src={project.image} alt={`${project.title} preview unavailable. Open the project below.`} fill sizes="(max-width: 768px) 100vw, 85vw" className="object-contain object-top" />
         ) : (
