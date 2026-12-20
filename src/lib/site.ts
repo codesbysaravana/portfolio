@@ -3,7 +3,7 @@ export const SITE_URL = 'https://saravanapriyanc.vercel.app';
 export const SITE_NAME = 'Saravana Priyan C';
 export const SITE_TITLE = 'Saravana Priyan C — Backend AI Engineer, Chennai';
 export const SITE_DESCRIPTION =
-  'Chennai backend AI engineer. WhatsApp AI assistants, billing dashboards and backend systems for small businesses. Open to freelance projects.';
+  'Backend and AI engineer in Chennai. I built the CodePro judge engine behind 41,350 runs, and theharness, a coding-agent harness in Java. Graduating June 2027.';
 export const SAME_AS = [
   'https://github.com/codesbysaravana',
   'https://www.linkedin.com/in/saravanapriyanc/',

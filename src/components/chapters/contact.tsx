@@ -30,7 +30,7 @@ export function ChapterContact() {
               fontWeight: 500,
             }}
           >
-            “let’s talk about your infrastructure”
+            Say hello
           </TextReveal>
 
           {/* Email CTA */}
