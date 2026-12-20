@@ -113,7 +113,7 @@ export function ChapterWriting() {
   return (
     <Chapter id="writing" bg="elevated" label="Writing">
       <Container width="wide" className="py-32 md:py-48">
-        <ChapterOverline number={8} />
+        <ChapterOverline number={9} />
 
         <div className="mb-16 md:mb-24 max-w-2xl">
           <Headline as="h2" size="headline" className="mb-6">

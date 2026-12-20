@@ -141,7 +141,7 @@ export function ChapterTechStack() {
       </div>
 
       <Container width="wide" className="py-32 md:py-48 relative z-10">
-        <ChapterOverline number={6} />
+        <ChapterOverline number={7} />
         
         <div className="mb-16 md:mb-24 max-w-2xl">
           <Headline as="h2" size="headline" className="mb-6">

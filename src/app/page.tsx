@@ -24,11 +24,11 @@ export default function Home() {
   return (
     <main>
       <ChapterHero />
+      <ChapterExperience />
       <ChapterIdentity />
       <ChapterValue />
       <ChapterProjects />
       <AiWorkflowStrip />
-      <ChapterExperience />
       <ChapterEvolution />
       <ChapterTechStack />
       <ChapterOpenSource />

@@ -187,7 +187,7 @@ export function ChapterValue() {
   return (
     <Chapter id="value" bg="deep" label="Value Proposition">
       <Container width="narrow" className="py-32 md:py-48 mx-auto relative">
-        <ChapterOverline number={3} />
+        <ChapterOverline number={4} />
 
         {VALUE_CHAPTERS.map((chapter, index) => (
           <ValueBlock key={index} chapter={chapter} index={index} />

@@ -188,7 +188,7 @@ export function ChapterOpenSource() {
   return (
     <Chapter id="open-source" bg="primary" label="Open Source">
       <Container width="wide" className="py-32 md:py-48">
-        <ChapterOverline number={7} />
+        <ChapterOverline number={8} />
 
         <div className="mb-16 md:mb-24 max-w-2xl">
           <Headline as="h2" size="headline" className="mb-6">

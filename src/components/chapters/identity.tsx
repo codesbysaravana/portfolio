@@ -19,7 +19,7 @@ export function ChapterIdentity() {
   return (
     <Chapter id="identity" bg="primary" label="Identity">
       <Container width="wide" className="py-32 md:py-48">
-        <ChapterOverline number={2} />
+        <ChapterOverline number={3} />
 
         <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr] lg:gap-20 items-start">
           {/* Left — Text */}
