@@ -14,6 +14,8 @@ export interface ProjectContent {
   slug: string;
   /** Display name — rendered as massive editorial typography */
   title: string;
+  /** Headline numbers shown on the card, before anything is opened */
+  metrics: { value: string; label: string }[];
   /** Category label (e.g., "Web Application", "Design System") */
   category: string;
   /** Year of creation/release */
@@ -57,6 +59,11 @@ export const PROJECTS: ProjectContent[] = [
     tagline: 'A coding-agent harness in Java: one model loop, real tools, and a container per run.',
     description:
       '300 concurrent agent runs at once, each a real agent loop, nothing rejected. I built the loop underneath coding agents: a prompt goes in, the model asks for a tool, the tool runs in a sandboxed container, and the result goes back until the model answers. Every step is written down as it happens, so a run can be read back call by call. It now runs on Kubernetes, with Postgres, Redis and S3 behind it. On EKS with three harness replicas, all 300 were accepted and completed, none rejected and none failed, at p50 24.7 seconds, p95 45.4 seconds and p99 59.8 seconds; each run was a real gpt-4o-mini loop with a sandboxed tool call, and sandbox pod readiness, 21.3 seconds at p50 against a 1.6 second warm floor, was the binding constraint rather than the model provider.',
+    metrics: [
+      { value: '300', label: 'concurrent agent runs' },
+      { value: '0', label: 'runs rejected' },
+      { value: '24.7s', label: 'p50 run time' },
+    ],
     techStack: [
       'Java 21',
       'Netty',
@@ -80,6 +87,11 @@ export const PROJECTS: ProjectContent[] = [
     tagline: 'Automated container deployment platform on AWS ECS Fargate.',
     description:
       'A deployment platform that automates container builds and deployments to AWS ECS Fargate from a Git repository. Connect a repository and the system runs asynchronous Docker builds using BullMQ workers, streams real-time deployment logs over Server-Sent Events, provisions ECS services, and assists with build failure diagnostics.',
+    metrics: [
+      { value: '275k', label: 'requests in the load test' },
+      { value: '0', label: '5xx under load' },
+      { value: '1,500', label: 'concurrent connections' },
+    ],
     techStack: [
       'TypeScript',
       'React',
@@ -104,6 +116,11 @@ export const PROJECTS: ProjectContent[] = [
     tagline: "Production code-execution engine powering placement practice at St Joseph's, Chennai.",
     description:
       "I built CodePro's code-execution engine, deployed at St Joseph's, Chennai. It runs in production from my repo's main branch. As of 19 October 2026, the live dashboard shows 41,350 all-time judge runs, 16,220 all-time submissions and 814 registered students.",
+    metrics: [
+      { value: '41,350', label: 'judge runs' },
+      { value: '16,220', label: 'submissions' },
+      { value: '814', label: 'students' },
+    ],
     techStack: ['Judge0', 'BullMQ', 'Redis', 'Node.js'],
     image: '/projects/codepro.png',
     disableIframe: true,

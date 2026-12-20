@@ -29,12 +29,11 @@ import { PROJECTS, type ProjectContent } from '@/content/projects';
 const styles = {
   title: {
     fontFamily: 'var(--font-playfair), Georgia, serif',
-    fontSize: 'clamp(3rem, 10vw, 9rem)',
-    fontWeight: 900,
-    lineHeight: 0.9,
-    letterSpacing: '-0.04em',
+    fontSize: 'clamp(2.25rem, 4.4vw, 3.5rem)',
+    fontWeight: 700,
+    lineHeight: 1,
+    letterSpacing: '0',
     color: 'var(--portfolio-fg-primary)',
-    textTransform: 'uppercase' as const,
   },
   meta: {
     fontSize: 'var(--font-size-overline, 0.6875rem)',
@@ -847,6 +846,41 @@ function ProjectLightbox({
    PROJECT CINEMATIC SPREAD
    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 
+function Metrics({ project }: { project: ProjectContent }) {
+  if (!project.metrics?.length) return null;
+  return (
+    <dl className="mb-8 grid grid-cols-3 gap-4 md:gap-6">
+      {project.metrics.map((metric) => (
+        <div key={metric.label}>
+          <dt
+            style={{
+              fontFamily: 'var(--font-newsreader), Georgia, serif',
+              fontSize: 'clamp(1.35rem, 2.2vw, 1.9rem)',
+              lineHeight: 1.05,
+              color: 'var(--portfolio-fg-primary)',
+              margin: 0,
+            }}
+          >
+            {metric.value}
+          </dt>
+          <dd
+            className="font-mono uppercase"
+            style={{
+              fontSize: '0.625rem',
+              letterSpacing: '0.1em',
+              lineHeight: 1.45,
+              color: 'var(--portfolio-fg-tertiary)',
+              margin: '0.5rem 0 0',
+            }}
+          >
+            {metric.label}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
 function ProjectSpread({
   project,
   index,
@@ -865,89 +899,35 @@ function ProjectSpread({
   const prefersReduced = useReducedMotion();
   const [lightboxOpen, setLightboxOpen] = useState(false);
 
-  /* ── Cinematic Parallax & Staggered Reveal ── */
+  /* ── Entrance: one short stagger, then the card is still ── */
   useGSAP(
     () => {
       if (prefersReduced || !sectionRef.current) return;
 
-      // Parallax for image
-      if (imageContainerRef.current) {
-        gsap.fromTo(
-          imageContainerRef.current,
-          { yPercent: 4 },
-          {
-            yPercent: -4,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: sectionRef.current,
-              start: 'top bottom',
-              end: 'bottom top',
-              scrub: 1.2,
-            },
-          }
-        );
-      }
-
-      // Master staggered entrance timeline
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: sectionRef.current,
-          start: 'top 75%',
+          start: 'top 80%',
         },
       });
 
       if (metaRef.current) {
-        tl.fromTo(
-          metaRef.current,
-          { opacity: 0, y: 20 },
-          { opacity: 1, y: 0, duration: 1, ease: 'expo.out' },
-          0
-        );
+        tl.fromTo(metaRef.current, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6, ease: 'expo.out' }, 0);
       }
-
       if (titleRef.current) {
-        tl.fromTo(
-          titleRef.current,
-          { clipPath: 'inset(100% 0 0 0)', y: 20 },
-          { clipPath: 'inset(0% 0 0 0)', y: 0, duration: 1.2, ease: 'expo.out' },
-          0.1
-        );
+        tl.fromTo(titleRef.current, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.7, ease: 'expo.out' }, 0.05);
       }
-
       if (imageRevealRef.current) {
-        tl.fromTo(
-          imageRevealRef.current,
-          { clipPath: 'inset(0 100% 0 0)', scale: 1.05 },
-          { clipPath: 'inset(0 0% 0 0)', scale: 1, duration: 1.5, ease: 'expo.out' },
-          0.2
-        );
+        tl.fromTo(imageRevealRef.current, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.8, ease: 'expo.out' }, 0.1);
       }
-
       if (contentRef.current) {
-        tl.fromTo(
-          contentRef.current,
-          { opacity: 0, y: 20 },
-          { opacity: 1, y: 0, duration: 1, ease: 'expo.out' },
-          0.4
-        );
+        tl.fromTo(contentRef.current, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6, ease: 'expo.out' }, 0.2);
       }
-
       if (techRef.current) {
-        tl.fromTo(
-          techRef.current,
-          { opacity: 0, y: 20 },
-          { opacity: 1, y: 0, duration: 1, ease: 'expo.out' },
-          0.5
-        );
+        tl.fromTo(techRef.current, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6, ease: 'expo.out' }, 0.25);
       }
-
       if (actionsRef.current) {
-        tl.fromTo(
-          actionsRef.current,
-          { opacity: 0, y: 20 },
-          { opacity: 1, y: 0, duration: 1, ease: 'expo.out' },
-          0.6
-        );
+        tl.fromTo(actionsRef.current, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6, ease: 'expo.out' }, 0.3);
       }
     },
     { scope: sectionRef, dependencies: [prefersReduced] }
@@ -963,136 +943,85 @@ function ProjectSpread({
     <>
       <article
         ref={sectionRef}
-        className={`relative flex flex-col justify-center px-6 md:px-12 lg:px-24 py-24 md:py-32 lg:py-40 ${project.slug === 'microps' ? 'theme-original' : ''}`}
-        style={{ minHeight: '100vh', backgroundColor: 'var(--portfolio-bg-deep)' }}
+        className={`relative px-6 md:px-12 lg:px-24 py-16 md:py-20 ${project.slug === 'microps' ? 'theme-original' : ''}`}
+        style={{ backgroundColor: 'var(--portfolio-bg-deep)' }}
       >
-        {/* ── Row 1: Index + Category ── */}
-        <div ref={metaRef} className="will-change-[opacity,transform] opacity-0">
-          <span
-            className="block mb-6 md:mb-8 font-mono uppercase"
-            style={{
-              ...styles.meta,
-              color: 'var(--portfolio-fg-tertiary)',
-            }}
-          >
-            {String(index + 1).padStart(2, '0')} — {project.category}
-          </span>
-        </div>
-
-        {/* ── Row 2: Massive Title ── */}
-        <div ref={titleRef} className="will-change-[clip-path,transform]" style={{ clipPath: 'inset(100% 0 0 0)' }}>
-          <h3 style={styles.title} className="mb-10 md:mb-14">
-            {project.title}
-          </h3>
-        </div>
-
-        {/* ── Row 3: Widescreen Product Image ── */}
-        <div ref={imageContainerRef} className="will-change-transform">
-          <div ref={imageRevealRef} className="will-change-[clip-path,transform]" style={{ clipPath: 'inset(0 100% 0 0)' }}>
-            {project.link && !project.video && !project.disableIframe ? (
-              <LiveProjectPreview project={project} />
-            ) : (
-              <ProjectImage project={project} onActivate={handleActivate} />
-            )}
-          </div>
-        </div>
-
-        {/* ── Row 4: Tagline + Description + Actions ── */}
-        <div className="mt-10 md:mt-14 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12">
-          <div className="lg:col-span-7">
-            <div ref={contentRef} className="will-change-[opacity,transform] opacity-0">
-              <p
-                className="mb-3"
-                style={{
-                  ...styles.tagline,
-                  color: 'var(--portfolio-fg-primary)',
-                }}
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-start lg:gap-14">
+          {/* Head — index, title, one line */}
+          <div className="lg:col-span-5 lg:row-start-1">
+            <div ref={metaRef} className="will-change-[opacity,transform] opacity-0">
+              <span
+                className="block mb-4 font-mono uppercase"
+                style={{ ...styles.meta, color: 'var(--portfolio-fg-tertiary)' }}
               >
+                {String(index + 1).padStart(2, '0')} — {project.category} — {project.year}
+              </span>
+            </div>
+            <div ref={titleRef} className="will-change-[opacity,transform] opacity-0">
+              <h3 style={styles.title} className="mb-4">
+                {project.title}
+              </h3>
+            </div>
+            <div ref={contentRef} className="will-change-[opacity,transform] opacity-0">
+              <p style={{ ...styles.tagline, color: 'var(--portfolio-fg-primary)', margin: 0 }}>
                 {project.tagline}
               </p>
-              <p
-                className="max-w-[55ch]"
-                style={{
-                  ...styles.description,
-                  color: 'var(--portfolio-fg-tertiary)',
-                  display: '-webkit-box',
-                  WebkitLineClamp: project.slug === 'codepro' ? 'unset' : 3,
-                  WebkitBoxOrient: 'vertical',
-                  overflow: 'hidden',
-                }}
-              >
-                {project.description}
-              </p>
             </div>
+          </div>
 
-            {/* Tech pills & Architecture */}
+          {/* Preview — opens the full case */}
+          <div ref={imageContainerRef} className="lg:col-span-7 lg:row-span-2 lg:row-start-1">
+            <div ref={imageRevealRef} className="will-change-[opacity,transform] opacity-0">
+              <ProjectImage project={project} onActivate={handleActivate} />
+            </div>
+            <p
+              className="mt-3 text-center font-mono uppercase"
+              style={{ fontSize: '0.625rem', letterSpacing: '0.1em', color: 'var(--portfolio-fg-tertiary)' }}
+            >
+              Click the preview for the full case
+            </p>
+          </div>
+
+          {/* Detail — the numbers first, then stack and links */}
+          <div className="lg:col-span-5 lg:row-start-2">
+            <Metrics project={project} />
+
             <div ref={techRef} className="will-change-[opacity,transform] opacity-0">
-              <div className="flex flex-wrap gap-2 mt-5 mb-8">
+              <div className="flex flex-wrap gap-2 mb-8">
                 {project.techStack.map((tech) => (
                   <TechPill key={tech} label={tech} />
                 ))}
               </div>
             </div>
-          </div>
 
-          {/* Actions */}
-          <div className="lg:col-span-5 lg:col-start-8 flex items-end lg:justify-end gap-4">
             <div ref={actionsRef} className="will-change-[opacity,transform] opacity-0">
-              <div className="flex flex-wrap gap-4 items-center">
+              <div className="flex flex-wrap gap-x-6 gap-y-4 items-center">
                 {project.link && (
                   <a
                     href={project.link}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="group relative inline-flex items-center gap-2 uppercase font-mono transition-colors hover:text-[var(--portfolio-accent)]"
-                    style={{
-                      ...styles.cta,
-                      color: 'var(--portfolio-fg-primary)',
-                    }}
+                    style={{ ...styles.cta, color: 'var(--portfolio-fg-primary)' }}
                   >
                     <span>View Project</span>
-                    <svg
-                      width="12"
-                      height="12"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                    >
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                       <path d="M7 17L17 7" />
                       <path d="M7 7h10v10" />
                     </svg>
                     <span className="absolute left-0 -bottom-1.5 h-px w-full bg-[var(--portfolio-accent)] origin-left transition-transform duration-300 group-hover:scale-x-110" />
                   </a>
                 )}
-                {project.linkNote && <p className="basis-full max-w-md font-mono text-[11px] leading-relaxed text-[var(--portfolio-fg-secondary)]">{project.linkNote}</p>}
                 {project.grafanaLink && (
                   <a
                     href={project.grafanaLink}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="group inline-flex min-h-11 items-center gap-2 px-4 py-2 rounded-lg font-mono uppercase tracking-wider text-xs transition-all duration-300 hover:scale-105"
-                    style={{
-                      backgroundColor: 'var(--portfolio-fg-primary)',
-                      color: 'var(--portfolio-bg-deep)',
-                      fontWeight: 600,
-                    }}
+                    style={{ backgroundColor: 'var(--portfolio-fg-primary)', color: 'var(--portfolio-bg-deep)', fontWeight: 600 }}
                   >
                     <span>Live metrics</span>
-                    <svg
-                      width="13"
-                      height="13"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                    >
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                       <path d="M7 17L17 7" />
                       <path d="M7 7h10v10" />
                     </svg>
@@ -1104,26 +1033,9 @@ function ProjectSpread({
                     target="_blank"
                     rel="noopener noreferrer"
                     className="group relative inline-flex items-center gap-2 uppercase font-mono transition-colors hover:text-[var(--portfolio-accent)]"
-                    style={{
-                      ...styles.cta,
-                      color: 'var(--portfolio-fg-secondary)',
-                    }}
+                    style={{ ...styles.cta, color: 'var(--portfolio-fg-secondary)' }}
                   >
                     <span>Watch demo</span>
-                    <svg
-                      width="12"
-                      height="12"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                    >
-                      <path d="M7 17L17 7" />
-                      <path d="M7 7h10v10" />
-                    </svg>
                     <span className="absolute left-0 -bottom-1.5 h-px w-full bg-[var(--portfolio-border-hover)] origin-left transition-transform duration-300 group-hover:scale-x-110" />
                   </a>
                 )}
@@ -1133,26 +1045,9 @@ function ProjectSpread({
                     target="_blank"
                     rel="noopener noreferrer"
                     className="group relative inline-flex items-center gap-2 uppercase font-mono transition-colors hover:text-[var(--portfolio-accent)]"
-                    style={{
-                      ...styles.cta,
-                      color: 'var(--portfolio-fg-secondary)',
-                    }}
+                    style={{ ...styles.cta, color: 'var(--portfolio-fg-secondary)' }}
                   >
                     <span>GitHub</span>
-                    <svg
-                      width="12"
-                      height="12"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                    >
-                      <path d="M7 17L17 7" />
-                      <path d="M7 7h10v10" />
-                    </svg>
                     <span className="absolute left-0 -bottom-1.5 h-px w-full bg-[var(--portfolio-border-hover)] origin-left transition-transform duration-300 group-hover:scale-x-110" />
                   </a>
                 )}
@@ -1162,25 +1057,25 @@ function ProjectSpread({
                     target="_blank"
                     rel="noopener noreferrer"
                     className="group relative inline-flex items-center gap-2 uppercase font-mono transition-colors hover:text-[var(--portfolio-accent)]"
-                    style={{
-                      ...styles.cta,
-                      color: 'var(--portfolio-fg-secondary)',
-                    }}
+                    style={{ ...styles.cta, color: 'var(--portfolio-fg-secondary)' }}
                   >
                     <span>Case Study</span>
                     <span className="absolute left-0 -bottom-1.5 h-px w-full bg-[var(--portfolio-border-hover)] origin-left transition-transform duration-300 group-hover:scale-x-110" />
                   </a>
                 )}
               </div>
+              {project.linkNote && (
+                <p className="mt-4 max-w-md font-mono text-[11px] leading-relaxed text-[var(--portfolio-fg-secondary)]">
+                  {project.linkNote}
+                </p>
+              )}
             </div>
           </div>
         </div>
       </article>
 
-      {/* Lightbox overlay */}
-      {lightboxOpen && (
-        <ProjectLightbox project={project} onClose={closeLightbox} />
-      )}
+      {/* Lightbox — the depth lives here */}
+      {lightboxOpen && <ProjectLightbox project={project} onClose={closeLightbox} />}
     </>
   );
 }
