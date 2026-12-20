@@ -56,7 +56,7 @@ export const PROJECTS: ProjectContent[] = [
     year: '2026',
     tagline: 'A coding-agent harness in Java: one model loop, real tools, and a container per run.',
     description:
-      'I built the loop underneath coding agents: a prompt goes in, the model asks for a tool, the tool runs in a sandboxed container, and the result goes back until the model answers. Every step is written down as it happens, so a run can be read back call by call. It now runs on Kubernetes across replicas, with Postgres, Redis and S3 behind it.',
+      '300 concurrent agent runs at once, each a real agent loop, nothing rejected. I built the loop underneath coding agents: a prompt goes in, the model asks for a tool, the tool runs in a sandboxed container, and the result goes back until the model answers. Every step is written down as it happens, so a run can be read back call by call. It now runs on Kubernetes, with Postgres, Redis and S3 behind it. On EKS with three harness replicas, all 300 were accepted and completed, none rejected and none failed, at p50 24.7 seconds, p95 45.4 seconds and p99 59.8 seconds; each run was a real gpt-4o-mini loop with a sandboxed tool call, and sandbox pod readiness, 21.3 seconds at p50 against a 1.6 second warm floor, was the binding constraint rather than the model provider.',
     techStack: [
       'Java 21',
       'Netty',
