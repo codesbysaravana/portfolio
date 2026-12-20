@@ -33,27 +33,27 @@ interface Tech {
   color: string;
   tag: string;
   desc: string;
-  usedIn?: string;
+  usedIn: string;
   span: string;
 }
 
 const TECH_STACK: Tech[] = [
   // Large Cards
-  { id: 'java', name: 'Java', type: 'large', icon: FaJava, color: '#F0931C', tag: 'Core Backend', desc: 'Primary backend language for scalable APIs and system design.', usedIn: 'MicrOps Java rebuild, Netty benchmark', span: 'col-span-4 md:col-span-2 row-span-2' },
+  { id: 'java', name: 'Java', type: 'large', icon: FaJava, color: '#F0931C', tag: 'Core Backend', desc: 'Primary backend language for scalable APIs and system design.', usedIn: 'theharness (Java 21 + Netty), MicrOps Java rebuild', span: 'col-span-4 md:col-span-2 row-span-2' },
   { id: 'node', name: 'Node.js', type: 'large', icon: FaNodeJs, color: '#339933', tag: 'Runtime & APIs', desc: 'Event-driven runtime for fast, scalable network applications.', usedIn: 'MicrOps, CodePro', span: 'col-span-4 md:col-span-2 row-span-2' },
-  { id: 'aws', name: 'AWS', type: 'large', icon: FaAws, color: '#FF9900', tag: 'Cloud Infrastructure', desc: 'Cloud infrastructure, deployment, networking, and DevOps.', usedIn: 'MicrOps, BullMQ and Netty experiments', span: 'col-span-4 md:col-span-2 row-span-2' },
+  { id: 'aws', name: 'AWS', type: 'large', icon: FaAws, color: '#FF9900', tag: 'Cloud Infrastructure', desc: 'Cloud infrastructure, deployment, networking, and DevOps.', usedIn: 'MicrOps on ECS Fargate, theharness on EKS', span: 'col-span-4 md:col-span-2 row-span-2' },
   
   // Medium Cards
-  { id: 'docker', name: 'Docker', type: 'medium', icon: FaDocker, color: '#2496ED', tag: 'Containers', desc: 'Containerization for consistent environments and deployments.', usedIn: 'MicrOps', span: 'col-span-4 md:col-span-2 row-span-1' },
-  { id: 'postgres', name: 'PostgreSQL', type: 'medium', icon: SiPostgresql, color: '#336791', tag: 'Relational DB', desc: 'Robust relational database for complex data architecture.', usedIn: 'MicrOps', span: 'col-span-4 md:col-span-2 row-span-1' },
-  { id: 'mongodb', name: 'MongoDB', type: 'medium', icon: SiMongodb, color: '#47A248', tag: 'Document DB', desc: 'NoSQL database for flexible, scalable document storage.', span: 'col-span-4 md:col-span-2 row-span-1' },
+  { id: 'docker', name: 'Docker', type: 'medium', icon: FaDocker, color: '#2496ED', tag: 'Containers', desc: 'Containerization for consistent environments and deployments.', usedIn: 'MicrOps image builds, theharness sandbox containers', span: 'col-span-4 md:col-span-2 row-span-1' },
+  { id: 'postgres', name: 'PostgreSQL', type: 'medium', icon: SiPostgresql, color: '#336791', tag: 'Relational DB', desc: 'Robust relational database for complex data architecture.', usedIn: 'MicrOps, theharness', span: 'col-span-4 md:col-span-2 row-span-1' },
+  { id: 'mongodb', name: 'MongoDB', type: 'medium', icon: SiMongodb, color: '#47A248', tag: 'Document DB', desc: 'NoSQL database for flexible, scalable document storage.', usedIn: 'MicrOps (first iteration)', span: 'col-span-4 md:col-span-2 row-span-1' },
   
   // Small Cards
-  { id: 'express', name: 'Express.js', type: 'small', icon: SiExpress, color: '#ffffff', tag: 'Web Framework', desc: 'Minimalist web framework for Node.js.', usedIn: 'MicrOps, CodePro', span: 'col-span-2 md:col-span-1 row-span-1' },
-  { id: 'jenkins', name: 'Jenkins', type: 'small', icon: FaJenkins, color: '#D24939', tag: 'CI/CD Automation', desc: 'Automation server for continuous integration.', span: 'col-span-2 md:col-span-1 row-span-1' },
-  { id: 'linux', name: 'Linux', type: 'small', icon: FaLinux, color: '#FCC624', tag: 'Operating Systems', desc: 'System administration and server management.', usedIn: 'EC2 deployments, experiments', span: 'col-span-2 md:col-span-1 row-span-1' },
+  { id: 'express', name: 'Express.js', type: 'small', icon: SiExpress, color: '#ffffff', tag: 'Web Framework', desc: 'Minimalist web framework for Node.js.', usedIn: 'MicrOps API, CodePro API', span: 'col-span-2 md:col-span-1 row-span-1' },
+  { id: 'jenkins', name: 'Jenkins', type: 'small', icon: FaJenkins, color: '#D24939', tag: 'CI/CD Automation', desc: 'Automation server for continuous integration.', usedIn: 'MicrOps (first iteration), Jenkins build triggers', span: 'col-span-2 md:col-span-1 row-span-1' },
+  { id: 'linux', name: 'Linux', type: 'small', icon: FaLinux, color: '#FCC624', tag: 'Operating Systems', desc: 'System administration and server management.', usedIn: 'EC2 deployments, the Nokia test machine', span: 'col-span-2 md:col-span-1 row-span-1' },
   { id: 'js', name: 'JavaScript', type: 'small', icon: SiJavascript, color: '#F7DF1E', tag: 'Full Stack', desc: 'Frontend interactions and full-stack utilities.', usedIn: 'MicrOps, CodePro', span: 'col-span-2 md:col-span-1 row-span-1' },
-  { id: 'python', name: 'Python', type: 'small', icon: FaPython, color: '#3776AB', tag: 'Automation & AI', desc: 'Scripting, automation, and AI integrations.', span: 'col-span-4 md:col-span-2 row-span-1' },
+  { id: 'python', name: 'Python', type: 'small', icon: FaPython, color: '#3776AB', tag: 'Automation & AI', desc: 'Scripting, automation, and AI integrations.', usedIn: 'Nephele (FastAPI, AssemblyAI, Deepgram)', span: 'col-span-4 md:col-span-2 row-span-1' },
 ];
 
 function BentoCard({ tech, index }: { tech: Tech, index: number }) {
@@ -102,11 +102,9 @@ function BentoCard({ tech, index }: { tech: Tech, index: number }) {
         </div>
 
         <div className="mt-8">
-          {tech.usedIn && (
-            <p className="mb-3 font-mono text-[10px] md:text-xs tracking-wide text-[var(--portfolio-fg-tertiary)]">
-              Used in: {tech.usedIn}
-            </p>
-          )}
+          <p className="mb-3 font-mono text-[10px] md:text-xs tracking-wide text-[var(--portfolio-fg-tertiary)]">
+            Shipped in: {tech.usedIn}
+          </p>
           <span
             className={`inline-flex items-center rounded-full font-mono uppercase tracking-wider text-[var(--portfolio-fg-tertiary)] border border-[var(--portfolio-border)] bg-[oklch(1_0_0_/_4%)] ${
               isSmall ? 'px-2.5 py-0.5 text-[10px]' : 'px-3 py-1 text-xs'
