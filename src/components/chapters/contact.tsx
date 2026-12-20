@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import { Chapter } from '@/components/layout/chapter';
 import { Container } from '@/components/layout/container';
 import { TextReveal } from '@/components/motion/text-reveal';
@@ -14,7 +15,22 @@ import { ExternalLink, Mail } from 'lucide-react';
  * Clear, confident call to action. End the experience.
  * Email prominent, social links below, copyright at bottom.
  */
+const EMAIL = 'c.saravanapriyan@gmail.com';
+
 export function ChapterContact() {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopy = async (event: React.MouseEvent<HTMLAnchorElement>) => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1200);
+      event.preventDefault();
+    } catch {
+      // Clipboard blocked: let the mailto through.
+    }
+  };
+
   return (
     <Chapter id="contact" bg="deep" label="Contact" flush>
       <footer className="relative flex min-h-[80vh] flex-col items-center justify-center px-6 md:px-12 lg:px-24">
@@ -37,6 +53,7 @@ export function ChapterContact() {
           <AnimateOnScroll preset="fadeUp" delay={0.3}>
             <a
               href="mailto:c.saravanapriyan@gmail.com"
+              onClick={handleCopy}
               className="group relative inline-block text-[var(--portfolio-fg-primary)] transition-colors hover:text-[var(--portfolio-accent)]"
               style={{
                 fontSize: 'var(--font-size-title)',
@@ -44,7 +61,7 @@ export function ChapterContact() {
                 letterSpacing: 'var(--letter-spacing-title)',
               }}
             >
-              c.saravanapriyan@gmail.com
+              {copied ? 'copied' : EMAIL}
               <span className="absolute left-0 -bottom-1 h-px w-full origin-left scale-x-100 bg-[var(--portfolio-border)] transition-all duration-300 group-hover:bg-[var(--portfolio-accent)] group-hover:scale-x-100" />
             </a>
           </AnimateOnScroll>
