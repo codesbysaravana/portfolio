@@ -5,6 +5,7 @@ import { Container } from '@/components/layout/container';
 import { ChapterOverline } from '@/components/content/chapter-overline';
 import { Headline } from '@/components/content/headline';
 import { AnimateOnScroll } from '@/components/motion/animate-on-scroll';
+import { RuleLine } from '@/components/content/rule-line';
 
 /**
  * Chapter 2 — Experience
@@ -67,9 +68,9 @@ function Row({ entry }: { entry: ExperienceEntry }) {
   return (
     <AnimateOnScroll preset="fadeUp">
       <div
-        className="grid gap-5 py-10 md:grid-cols-[210px_1fr] md:gap-14 md:py-12"
-        style={{ borderTop: '1px solid var(--portfolio-border)' }}
+        className="relative grid gap-5 py-10 md:grid-cols-[210px_1fr] md:gap-14 md:py-12"
       >
+        <RuleLine />
         <div className="flex items-start gap-3 md:flex-col md:gap-3">
           <span
             className="font-mono uppercase"

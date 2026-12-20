@@ -11,6 +11,7 @@ import { ChapterOverline } from '@/components/content/chapter-overline';
 import { Headline } from '@/components/content/headline';
 import { useReducedMotion } from '@/hooks/use-reduced-motion';
 import { PROJECTS, type ProjectContent } from '@/content/projects';
+import { RuleLine } from '@/components/content/rule-line';
 
 /**
  * Chapter 6 — Selected Work (Projects)
@@ -1058,14 +1059,13 @@ function ProjectDivider() {
       className="relative flex items-center justify-center px-6 md:px-12 lg:px-24 py-4"
       aria-hidden="true"
     >
-      {/* Outer horizontal line — full width, gradient fade */}
-      <div
-        className="absolute inset-x-6 md:inset-x-12 lg:inset-x-24 h-px"
-        style={{
-          background:
-            'linear-gradient(90deg, transparent 0%, var(--portfolio-accent-muted) 20%, var(--portfolio-accent) 50%, var(--portfolio-accent-muted) 80%, transparent 100%)',
-        }}
-      />
+      {/* Outer horizontal line — full width, gradient fade, drawn on first view */}
+      <div className="absolute inset-x-6 md:inset-x-12 lg:inset-x-24 h-px">
+        <RuleLine
+          className="inset-x-0"
+          background="linear-gradient(90deg, transparent 0%, var(--portfolio-accent-muted) 20%, var(--portfolio-accent) 50%, var(--portfolio-accent-muted) 80%, transparent 100%)"
+        />
+      </div>
       {/* Second line for thickness — offset 2px below */}
       <div
         className="absolute inset-x-6 md:inset-x-12 lg:inset-x-24"

@@ -5,6 +5,7 @@ import { Container } from '@/components/layout/container';
 import { ChapterOverline } from '@/components/content/chapter-overline';
 import { Headline } from '@/components/content/headline';
 import { AnimateOnScroll } from '@/components/motion/animate-on-scroll';
+import { RuleLine } from '@/components/content/rule-line';
 
 /**
  * Chapter 6 — The Evolution
@@ -40,9 +41,9 @@ export function ChapterEvolution() {
           {EVOLUTION.map((entry) => (
             <AnimateOnScroll key={entry.year} preset="fadeUp">
               <div
-                className="grid gap-3 py-6 md:grid-cols-[120px_1fr] md:items-baseline md:gap-10 md:py-7"
-                style={{ borderTop: '1px solid var(--portfolio-border)' }}
+                className="relative grid gap-3 py-6 md:grid-cols-[120px_1fr] md:items-baseline md:gap-10 md:py-7"
               >
+                <RuleLine />
                 <span
                   className="font-mono"
                   style={{ fontSize: '0.8125rem', letterSpacing: '0.1em', color: 'var(--portfolio-accent)' }}
