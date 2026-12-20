@@ -767,6 +767,52 @@ function ProjectLightbox({
    PROJECT CINEMATIC SPREAD
    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 
+/** Counts a metric up once, when it first comes into view. The final figure is
+ *  rendered in the HTML, so it is correct with JS off and under reduced motion. */
+function MetricValue({ value }: { value: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const prefersReduced = useReducedMotion();
+  const parts = value.match(/^([\d.,]+)(.*)$/);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !parts || prefersReduced) return;
+    const raw = parts[1].replace(/,/g, '');
+    const target = parseFloat(raw);
+    if (!Number.isFinite(target) || target === 0) return;
+    const decimals = (parts[1].split('.')[1] || '').length;
+    const grouped = parts[1].includes(',');
+    const suffix = parts[2] ?? '';
+    const format = (n: number) =>
+      (grouped ? Math.round(n).toLocaleString('en-US') : n.toFixed(decimals)) + suffix;
+
+    el.textContent = format(0);
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!entries[0].isIntersecting) return;
+        io.disconnect();
+        const counter = { n: 0 };
+        gsap.to(counter, {
+          n: target,
+          duration: 1.1,
+          ease: 'power2.out',
+          onUpdate: () => {
+            el.textContent = format(counter.n);
+          },
+          onComplete: () => {
+            el.textContent = value;
+          },
+        });
+      },
+      { threshold: 0.6 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [value, prefersReduced, parts]);
+
+  return <span ref={ref}>{value}</span>;
+}
+
 function Metrics({ project }: { project: ProjectContent }) {
   if (!project.metrics?.length) return null;
   return (
@@ -782,7 +828,7 @@ function Metrics({ project }: { project: ProjectContent }) {
               margin: 0,
             }}
           >
-            {metric.value}
+            <MetricValue value={metric.value} />
           </dt>
           <dd
             className="font-mono uppercase"
