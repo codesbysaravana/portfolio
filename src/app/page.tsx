@@ -1,5 +1,6 @@
 import dynamic from 'next/dynamic';
 import { ChapterHero } from '@/components/chapters/hero';
+import { AvailabilityStrip } from '@/components/layout/availability-strip';
 
 const ChapterIdentity = dynamic(() => import('@/components/chapters/identity').then(mod => mod.ChapterIdentity));
 const ChapterValue = dynamic(() => import('@/components/chapters/value').then(mod => mod.ChapterValue));
@@ -24,6 +25,7 @@ export default function Home() {
   return (
     <main>
       <ChapterHero />
+      <AvailabilityStrip />
       <ChapterExperience />
       <ChapterIdentity />
       <ChapterValue />
