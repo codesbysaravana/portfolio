@@ -30,6 +30,8 @@ export interface ProjectContent {
   image: string;
   /** Live demo URL */
   link?: string;
+  /** Host shown in the card's browser chrome — the real place the card opens */
+  host: string;
   /** Short note shown near the project link */
   linkNote?: string;
   /** Optional case study URL */
@@ -75,6 +77,7 @@ export const PROJECTS: ProjectContent[] = [
       'S3',
     ],
     image: '/projects/theharness.png',
+    host: 'theharness-rust.vercel.app',
     link: 'https://theharness-rust.vercel.app/',
     disableIframe: true,
     github: 'https://github.com/codesbysaravana/theharness',
@@ -103,6 +106,7 @@ export const PROJECTS: ProjectContent[] = [
       'GitHub Actions',
     ],
     image: '/projects/microps.png',
+    host: 'microps-development.vercel.app',
     link: '/go/microps',
     linkNote: 'Opens microps.in. If the main host is asleep, opens the always-on landing page and product tour (sign-in needs the main host).',
     disableIframe: true,
@@ -123,6 +127,7 @@ export const PROJECTS: ProjectContent[] = [
     ],
     techStack: ['Judge0', 'BullMQ', 'Redis', 'Node.js'],
     image: '/projects/codepro.png',
+    host: 'codepro-green.vercel.app',
     disableIframe: true,
     link: 'https://codepro-green.vercel.app/',
     grafanaLink: 'https://grafana.stjosephsplacements.in/public-dashboards/b65e72b16769417c803e9001efa06da8',

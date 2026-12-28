@@ -59,7 +59,7 @@ const styles = {
    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 
 /** Fake browser chrome — makes the screenshot feel like a running app */
-function BrowserChrome({ title }: { title: string }) {
+function BrowserChrome({ host }: { host: string }) {
   return (
     <div
       className="flex items-center gap-2 px-4 py-2.5 border-b select-none"
@@ -93,7 +93,7 @@ function BrowserChrome({ title }: { title: string }) {
           letterSpacing: '0.02em',
         }}
       >
-        {`${title.toLowerCase()}.app`}
+        {host}
       </div>
       <div className="w-14" />
     </div>
@@ -139,7 +139,7 @@ function ProjectImage({
         style={{ boxShadow: '0 25px 60px -15px rgba(0,0,0,0.5), 0 0 0 1px var(--portfolio-border)' }}
       >
         {/* Browser chrome */}
-        <BrowserChrome title={project.title} />
+        <BrowserChrome host={project.host} />
 
         {/* Preview — video with image fallback */}
         <div className="relative aspect-[16/9] overflow-hidden">
@@ -556,7 +556,7 @@ function ProjectLightbox({
               boxShadow: '0 50px 100px -30px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.06)',
             }}
           >
-            <BrowserChrome title={project.title} />
+            <BrowserChrome host={project.host} />
 
             {project.videoEmbed || project.video ? (
               /* YouTube / video embed — takes priority when set */
