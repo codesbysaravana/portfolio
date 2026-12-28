@@ -817,7 +817,8 @@ function MetricValue({ value }: { value: string }) {
 function Metrics({ project }: { project: ProjectContent }) {
   if (!project.metrics?.length) return null;
   return (
-    <dl className="mb-8 grid grid-cols-3 gap-4 md:gap-6">
+    <div className="mb-8">
+    <dl className="grid grid-cols-3 gap-4 md:gap-6">
       {project.metrics.map((metric) => (
         <div key={metric.label}>
           <dt
@@ -846,6 +847,21 @@ function Metrics({ project }: { project: ProjectContent }) {
         </div>
       ))}
     </dl>
+    {project.metricsNote && (
+      <p
+        className="font-mono uppercase"
+        style={{
+          fontSize: '0.5625rem',
+          letterSpacing: '0.1em',
+          lineHeight: 1.45,
+          color: 'var(--portfolio-fg-tertiary)',
+          margin: '0.75rem 0 0',
+        }}
+      >
+        {project.metricsNote}
+      </p>
+    )}
+    </div>
   );
 }
 
