@@ -16,6 +16,8 @@ export interface ProjectContent {
   title: string;
   /** Headline numbers shown on the card, before anything is opened */
   metrics: { value: string; label: string }[];
+  /** Optional note printed under the metrics row - used to date the figures */
+  metricsNote?: string;
   /** Category label (e.g., "Web Application", "Design System") */
   category: string;
   /** Year of creation/release */
@@ -125,6 +127,7 @@ export const PROJECTS: ProjectContent[] = [
       { value: '16,220', label: 'submissions' },
       { value: '814', label: 'students' },
     ],
+    metricsNote: 'counts as of 19 Oct 2026',
     techStack: ['Judge0', 'BullMQ', 'Redis', 'Node.js'],
     image: '/projects/codepro.png',
     host: 'codepro-green.vercel.app',
