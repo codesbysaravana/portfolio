@@ -199,6 +199,43 @@ export function ChapterOpenSource() {
           </p>
         </div>
 
+        <figure className="mb-12 md:mb-16 max-w-3xl">
+          <blockquote
+            className="pl-6 md:pl-8"
+            style={{ borderLeft: '2px solid var(--portfolio-accent)' }}
+          >
+            <p
+              style={{
+                fontFamily: 'var(--font-newsreader), Georgia, serif',
+                fontSize: 'clamp(1.05rem, 1.7vw, 1.35rem)',
+                lineHeight: 1.5,
+                color: 'var(--portfolio-fg-primary)',
+              }}
+            >
+              &ldquo;The regex matches the token grammar exactly, and keeping parsing and storage
+              permissive while tightening only validate() is the right scope for a first step.&rdquo;
+            </p>
+            <figcaption
+              className="font-mono uppercase mt-4"
+              style={{
+                fontSize: '0.625rem',
+                letterSpacing: '0.1em',
+                color: 'var(--portfolio-fg-tertiary)',
+              }}
+            >
+              Colin Casey, who reviewed and merged{' '}
+              <a
+                href="https://github.com/salesforce/tough-cookie/pull/650"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline hover:text-[var(--portfolio-accent)]"
+              >
+                #650
+              </a>
+            </figcaption>
+          </blockquote>
+        </figure>
+
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
           {OPEN_SOURCE_ITEMS.map((item, i) => (
             <OpenSourceCard key={`${item.repo}-${item.prNumber}`} item={item} index={i} />
