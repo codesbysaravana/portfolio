@@ -32,7 +32,7 @@ const EXPERIENCE: ExperienceEntry[] = [
     period: 'Sep 2026 – Present',
     current: true,
     summary:
-      'I build an internal testing-automation tool that runs on every Corteca cloud console build: security-compliance checks in FastAPI and Spring Boot, with n8n triggers per build that email the testers. I test 234 automation suites and endpoints around SAML and Keycloak.',
+      'I contributed to backend automation that supports the Corteca cloud console: security-compliance checks in FastAPI and Spring Boot, with n8n triggers per build that email the testers. The checks cover 234 automation suites and endpoints around SAML and Keycloak.',
     tags: ['Python', 'FastAPI', 'Spring Boot', 'n8n'],
   },
   {
