@@ -447,6 +447,7 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; heig
     width: 295px !important;
     min-width: 0 !important;
     max-width: none !important;
+    align-self: flex-end !important;
   }
 }
 
