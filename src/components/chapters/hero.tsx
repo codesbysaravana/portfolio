@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useEffect } from 'react';
+import { useRef, useEffect, useState } from 'react';
 import Image from 'next/image';
 import { gsap } from 'gsap';
 import { Chapter } from '@/components/layout/chapter';
@@ -39,6 +39,12 @@ export function ChapterHero() {
   const resumeRef = useRef<HTMLAnchorElement>(null);
   const githubRef = useRef<HTMLAnchorElement>(null);
   const prefersReduced = useReducedMotion();
+  const [torso, setTorso] = useState(false);
+
+  // ?hero=torso swaps in the tighter crop so the two framings can be compared
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get('hero') === 'torso') setTorso(true);
+  }, []);
 
   useEffect(() => {
     if (prefersReduced || !sectionRef.current) return;
@@ -240,7 +246,7 @@ export function ChapterHero() {
           }}
         >
           <div
-            className="hv-portrait-frame"
+            className={torso ? 'hv-portrait-frame hv-frame-torso' : 'hv-portrait-frame'}
             style={{
               position: 'relative',
               height: '100vh',
@@ -250,7 +256,7 @@ export function ChapterHero() {
             }}
           >
             <Image
-              src="/saravanahero-wedding.png"
+              src={torso ? '/saravanahero-torso.png' : '/saravanahero-wedding.png'}
               alt="Saravana Priyan"
               fill
               priority
