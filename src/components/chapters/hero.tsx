@@ -254,8 +254,23 @@ export function ChapterHero() {
               alt="Saravana Priyan"
               fill
               priority
-              className="object-cover object-top"
-              sizes="(max-width: 640px) 100vw, 40vw"
+              className="hv-portrait-desk object-cover object-top"
+              sizes="(max-width: 1023px) 1px, 40vw"
+              quality={90}
+              style={{
+                filter: 'brightness(0.82)',
+              }}
+            />
+            {/* below 1024 the portrait fills the screen, so it gets its own cut of
+                the same photo: the same crop, resampled once for a phone screen
+                instead of being stretched up by the browser */}
+            <Image
+              src="/saravanahero-phone.webp"
+              alt="Saravana Priyan"
+              fill
+              priority
+              className="hv-portrait-phone object-cover object-top"
+              sizes="(max-width: 1023px) 180vw, 1px"
               quality={90}
               style={{
                 filter: 'brightness(0.82)',
