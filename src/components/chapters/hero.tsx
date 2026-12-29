@@ -150,6 +150,7 @@ export function ChapterHero() {
         {/* ━━ Subtitle — top left ━━ */}
         <div
           ref={subtitleRef}
+          className="hv-eyebrow"
           style={{
             position: 'absolute',
             top: 48,
@@ -171,7 +172,7 @@ export function ChapterHero() {
         <nav
           ref={navRef}
           aria-label="Main navigation"
-          className="absolute top-28 left-6 right-6 z-10 flex flex-wrap gap-x-6 gap-y-3 md:top-24 md:left-auto md:right-12 xl:top-12"
+          className="hv-nav absolute top-28 left-6 right-6 z-10 flex flex-wrap gap-x-6 gap-y-3 md:top-24 md:left-auto md:right-12 xl:top-12"
           style={{
             fontFamily: 'var(--font-inter), sans-serif',
             fontSize: '0.875rem',
@@ -194,6 +195,7 @@ export function ChapterHero() {
         {/* ━━ Layer 1: "Saravana" — BEHIND portrait (z-1) ━━ */}
         <div
           ref={firstNameRef}
+          className="hv-first"
           style={{
             position: 'absolute',
             zIndex: 1,
@@ -207,6 +209,7 @@ export function ChapterHero() {
         >
           <h1
             aria-label="Saravana Priyan C"
+            className="hv-name"
             style={{
               fontFamily: 'var(--font-newsreader), Georgia, serif',
               fontSize: 'min(24vw, 450px, calc((100vw - 24px) / 3.85))',
@@ -225,6 +228,7 @@ export function ChapterHero() {
         {/* ━━ Layer 2: Portrait — MIDDLE (z-2) ━━ */}
         <div
           ref={portraitRef}
+          className="hv-portrait"
           style={{
             position: 'absolute',
             zIndex: 2,
@@ -236,6 +240,7 @@ export function ChapterHero() {
           }}
         >
           <div
+            className="hv-portrait-frame"
             style={{
               position: 'relative',
               height: '100vh',
@@ -262,6 +267,7 @@ export function ChapterHero() {
         {/* ━━ Layer 3: "Priyan C" — IN FRONT of portrait (z-3) ━━ */}
         <div
           ref={lastNameRef}
+          className="hv-last"
           style={{
             position: 'absolute',
             zIndex: 3,
@@ -276,6 +282,7 @@ export function ChapterHero() {
         >
           <span
             aria-hidden="true"
+            className="hv-name"
             style={{
               fontFamily: 'var(--font-newsreader), Georgia, serif',
               fontSize: 'min(24vw, 450px, calc((100vw - 24px) / 3.85))',
@@ -293,6 +300,7 @@ export function ChapterHero() {
 
         {/* ━━ Bottom Bar: Scroll Indicator + Resume ━━ */}
         <div
+          className="hv-bottom"
           style={{
             position: 'absolute',
             bottom: 32,
@@ -310,6 +318,7 @@ export function ChapterHero() {
             ref={resumeRef}
             href="/resume.pdf"
             download
+            className="hv-cta hv-cta-resume"
             style={{
               position: 'absolute',
               right: 48,
@@ -361,6 +370,7 @@ export function ChapterHero() {
             href="https://github.com/codesbysaravana"
             target="_blank"
             rel="noopener noreferrer"
+            className="hv-cta hv-cta-github"
             style={{
               position: 'absolute',
               left: 48,

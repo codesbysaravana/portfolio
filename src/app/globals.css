@@ -439,3 +439,134 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; heig
   --portfolio-accent-muted: oklch(0.55 0.03 70);
   --portfolio-glow: oklch(0.75 0.05 70 / 8%);
 }
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   HERO — phone and iPad
+   Everything here is inside max-width: 1023px. Above that the hero's
+   inline styles stand untouched, so the laptop composition is the same
+   pixels it was before. The !important flags exist only because the
+   desktop values live in inline styles on the same elements.
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+@media (max-width: 1023px) {
+  #hero .hv-eyebrow { white-space: nowrap !important; }
+  #hero .hv-nav {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    white-space: nowrap !important;
+  }
+  #hero .hv-nav a { white-space: nowrap; }
+  #hero .hv-first,
+  #hero .hv-last {
+    position: absolute !important;
+    inset: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+  }
+  #hero .hv-name { font-size: 1em !important; white-space: nowrap !important; }
+  #hero .hv-portrait {
+    position: absolute !important;
+    left: 0 !important;
+    right: 0 !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+  }
+}
+
+/* ── phone ── */
+@media (max-width: 639px) {
+  #hero .hv-eyebrow {
+    top: 20px !important;
+    left: 20px !important;
+    font-size: 10.5px !important;
+    letter-spacing: 0.26em !important;
+  }
+  /* one row, edge to edge; on very narrow phones it swipes instead of wrapping */
+  #hero .hv-nav {
+    position: absolute !important;
+    top: 44px !important;
+    left: 20px !important;
+    right: 20px !important;
+    z-index: 10 !important;
+    font-size: 11px !important;
+    letter-spacing: 0.04em !important;
+    justify-content: space-between !important;
+    gap: 6px !important;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  #hero .hv-nav::-webkit-scrollbar { display: none; }
+
+  /* the portrait runs full width from under the nav to the bottom of the screen */
+  #hero .hv-portrait { top: 150px !important; bottom: 0 !important; align-items: flex-start !important; }
+  #hero .hv-portrait-frame {
+    height: 100% !important;
+    width: 100vw !important;
+    min-width: 0 !important;
+    max-width: none !important;
+  }
+
+  /* the name spans the screen; the first line tucks a little behind the photo,
+     the second sits in front of it, so he still stands between the two lines */
+  #hero .hv-first {
+    justify-content: flex-start !important;
+    padding-top: calc(150px + 14px - 0.8em) !important;
+    padding-bottom: 0 !important;
+    font-size: min(calc((100vw - 40px) / 3.85), 13vh) !important;
+  }
+  #hero .hv-last {
+    justify-content: flex-start !important;
+    padding-top: calc(100dvh - 168px - 0.42em) !important;
+    font-size: min(calc((100vw - 40px) / 3.85), 13vh) !important;
+  }
+
+  #hero .hv-bottom { bottom: 22px !important; }
+  /* the buttons and the scroll hint now sit over the photo, so lift their contrast */
+  #hero .hv-bottom { --portfolio-fg-tertiary: rgba(255, 255, 255, 0.62); }
+  #hero .hv-cta { font-size: 10px !important; padding: 9px 12px !important; }
+  #hero .hv-cta-github { left: 20px !important; }
+  #hero .hv-cta-resume { right: 20px !important; }
+}
+
+/* ── iPad ── */
+@media (min-width: 640px) and (max-width: 1023px) {
+  #hero .hv-eyebrow {
+    top: 32px !important;
+    left: 32px !important;
+    font-size: 12.5px !important;
+    letter-spacing: 0.32em !important;
+  }
+  #hero .hv-nav {
+    position: absolute !important;
+    z-index: 10 !important;
+    top: 44px !important;
+    left: 32px !important;
+    right: 32px !important;
+    justify-content: flex-start !important;
+    gap: 22px !important;
+    font-size: 12px !important;
+    letter-spacing: 0.06em !important;
+  }
+  /* 40vw, the same share of the screen the photo takes on a laptop */
+  #hero .hv-portrait-frame {
+    width: 40vw !important;
+    min-width: 260px !important;
+    max-width: 620px !important;
+  }
+  #hero .hv-first,
+  #hero .hv-last {
+    font-size: min(calc((100vw - 64px) / 3.85), 24vw) !important;
+  }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  #hero .hv-nav {
+    top: 32px !important;
+    left: auto !important;
+    right: 32px !important;
+    justify-content: flex-end !important;
+    gap: 18px !important;
+  }
+}
