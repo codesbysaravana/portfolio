@@ -209,7 +209,7 @@ export function ChapterHero() {
             aria-label="Saravana Priyan C"
             style={{
               fontFamily: 'var(--font-newsreader), Georgia, serif',
-              fontSize: 'clamp(120px, 24vw, 450px)',
+              fontSize: 'min(24vw, 450px, calc((100vw - 24px) / 3.85))',
               fontWeight: 400,
               lineHeight: 0.8,
               letterSpacing: 'normal',
@@ -278,7 +278,7 @@ export function ChapterHero() {
             aria-hidden="true"
             style={{
               fontFamily: 'var(--font-newsreader), Georgia, serif',
-              fontSize: 'clamp(120px, 24vw, 450px)',
+              fontSize: 'min(24vw, 450px, calc((100vw - 24px) / 3.85))',
               fontWeight: 400,
               lineHeight: 0.8,
               letterSpacing: 'normal',
