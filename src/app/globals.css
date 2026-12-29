@@ -501,10 +501,13 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; heig
   #hero .hv-nav::-webkit-scrollbar { display: none; }
 
   /* the portrait runs full width from under the nav to the bottom of the screen */
-  #hero .hv-portrait { top: 150px !important; bottom: 0 !important; align-items: flex-start !important; }
+  #hero .hv-portrait { top: 196px !important; bottom: auto !important; height: 340px !important; align-items: flex-start !important; }
+  /* the photo is 297x1034 of real pixels, so the phone shows him at that
+     size and lets black do the work above and below rather than stretching */
   #hero .hv-portrait-frame {
-    height: 100% !important;
-    width: 100vw !important;
+    height: 340px !important;
+    width: auto !important;
+    aspect-ratio: 297 / 1034 !important;
     min-width: 0 !important;
     max-width: none !important;
   }
@@ -569,16 +572,4 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; heig
     justify-content: flex-end !important;
     gap: 18px !important;
   }
-}
-
-/* ── the portrait below 1024: a separate cut of the photo, made for the phone ──
-   The desktop file is a 1332x750 cut-out. Below 1024 the frame crops it to a
-   narrow portrait slice and stretches that slice across the whole screen, which
-   asks for about three times the pixels the file has. So the phone gets its own
-   file: the same slice, resampled once at 3x, with the matte edge tightened.
-   Nothing here applies at 1024 and up, so the laptop keeps the original file. */
-#hero .hv-portrait-phone { display: none; }
-@media (max-width: 1023px) {
-  #hero .hv-portrait-desk { display: none !important; }
-  #hero .hv-portrait-phone { display: block !important; }
 }
