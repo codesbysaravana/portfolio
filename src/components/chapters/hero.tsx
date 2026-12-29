@@ -43,7 +43,7 @@ export function ChapterHero() {
 
   // ?hero=torso swaps in the tighter crop so the two framings can be compared
   useEffect(() => {
-    if (new URLSearchParams(window.location.search).get('hero') === 'torso') setTorso(true);
+    if (new URLSearchParams(window.location.search).get('hero') === 'torso' && window.innerWidth >= 1024) setTorso(true);
   }, []);
 
   useEffect(() => {
