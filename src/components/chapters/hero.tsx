@@ -250,7 +250,7 @@ export function ChapterHero() {
             }}
           >
             <Image
-              src="/saravanahero-wedding.webp"
+              src="/saravanahero-wedding.png"
               alt="Saravana Priyan"
               fill
               priority
