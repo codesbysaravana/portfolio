@@ -1,4 +1,5 @@
 import { ImageResponse } from 'next/og';
+import { SITE_DESCRIPTION } from '@/lib/site';
 
 export const alt = 'Saravana Priyan C, Backend AI Engineer in Chennai';
 export const size = { width: 1200, height: 630 };
@@ -27,11 +28,8 @@ export default function OpenGraphImage() {
           <div style={{ display: 'flex', fontSize: 96, fontWeight: 700, lineHeight: 1.05 }}>
             Saravana Priyan C
           </div>
-          <div style={{ display: 'flex', fontSize: 44, color: '#a3a3a3', marginTop: 24 }}>
-            Backend AI engineer
-          </div>
           <div style={{ display: 'flex', fontSize: 32, color: '#d4d4d4', marginTop: 28 }}>
-            WhatsApp AI assistants, billing dashboards and backend systems for small businesses.
+            {SITE_DESCRIPTION}
           </div>
         </div>
         <div style={{ display: 'flex', fontSize: 28, color: '#a3a3a3' }}>
